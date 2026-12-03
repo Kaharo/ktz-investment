@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <title>Трансафганский коридор · Вид логиста</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./model.js"></script>
+<script src="./report.js"></script>
 <script src="./support.js"></script>
 <script src="./site.js" defer></script>
 </head>
@@ -609,6 +611,12 @@ function nf(v, d, lg) {
   ip = ip.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
   return (v < 0 ? '−' : '') + ip + (p[1] ? (lg === 'ru' ? ',' : '.') + p[1] : '');
 }
+/* финансовая модель: все четыре направления при текущих параметрах (model.js) */
+function opsOf(st) { return { nLoco: st.nLoco, prof: st.prof, gauge: st.gauge, swap: st.swap, fleet: st.fleet, paths: st.paths, shP: st.shP, speed: st.speed, dwell: st.dwell, back: st.back, shuttle: st.shuttle }; }
+function finOf(st) { return window.KTZ.run({ flow: st.flow, tariff: st.tariff, cg: st.cg, ops: opsOf(st) }); }
+function mny0(M, lg) { M = Math.round(M); return lg === 'ru' ? nf(M, 0, lg) + ' млн $' : lg === 'en' ? '$' + nf(M, 0, lg) + 'M' : lg === 'zh' ? nf(M / 100, 2, lg) + '亿美元' : nf(M, 0, lg) + ' مليون $'; }
+function bnv(v, lg) { return lg === 'ru' ? nf(v, 2, lg) + ' млрд $' : lg === 'en' ? '$' + nf(v, 2, lg) + 'bn' : lg === 'zh' ? nf(Math.round(v * 10), 0, lg) + '亿美元' : nf(v, 2, lg) + ' مليار $'; }
+function irrTxt(q, lg) { return q.v === undefined ? '—' : nf(q.v * 100, 1, lg) + (lg === 'ru' ? ' %' : '%'); }
 function money(M, lg) {
   if (lg === 'ru') return nf(M, 1, lg) + ' млн $';
   if (lg === 'en') return '$' + nf(M, 1, lg) + 'M';
@@ -633,7 +641,7 @@ function cityN(k, lg) { var a = CITY[k] || ['', '']; return a[LI[lg]] || a[1]; }
 var L = {
   ru: { title: 'Трансафганский коридор', sub: 'Вид логиста', ai: 'ИИ-экран', themeLab: 'Тема', light: 'Светлая тема', dark: 'Тёмная тема',
     ph: 'Спросите про маршрут, грузы, перевалку', listen: 'Слушаю…', micLab: 'Спросить голосом', go: 'Спросить', micFail: 'Микрофон в этом окне недоступен. Введите вопрос текстом.', close: 'Закрыть',
-    revLab: 'Доход КТЖ в год', revSub: '{t} в сутки × 365 дней × {tar} за тонну', served: 'Вывозим {p}% объёма: {t} в сутки × 365 × {tar}', verdict: 'Оценка',
+    revLab: 'Доход КТЖ к 2040 году', revSub: 'в 2030 году — {r30} · IRR коридора {irr} · место {rk} из 4', served: 'Сегодня вывозим {p}% объёма · в 2030 году — {r30} · IRR {irr}', verdict: 'Оценка',
     approve: 'Одобрить', rework: 'Доработать', reject: 'Отклонить', none: 'Нет грузов', noCargo: 'Выберите грузы в панели внизу.', whyNone: 'Слабых мест при текущих настройках нет.', whyPre: 'Слабое место — ',
     f1: { loco: 'не хватает локомотивов', paths: 'не хватает ниток графика', pathsM: 'не хватает ниток для сборных поездов', pathsS: 'не хватает ниток для контейнерных поездов' },
     f2: 'мало груза: {mt} млн т в год против 6,3 по прогнозу FAGAS', f3: 'есть участки без сметы', f4: 'перевалка на стыке колей', f5: 'вложения в {x} раза выше, чем у самого дешёвого маршрута',
@@ -649,7 +657,7 @@ var L = {
     cty: { kz: 'КАЗАХСТАН', ru: 'РОССИЯ', uz: 'УЗБЕКИСТАН', tm: 'ТУРКМЕНИСТАН', af: 'АФГАНИСТАН', pk: 'ПАКИСТАН', ir: 'ИРАН', tj: 'ТАДЖ.', kg: 'КЫРГЫЗСТАН' } },
   en: { title: 'Trans-Afghan corridor', sub: 'Logistics view', ai: 'AI screen', themeLab: 'Theme', light: 'Light theme', dark: 'Dark theme',
     ph: 'Ask about the route, cargo, transshipment', listen: 'Listening…', micLab: 'Ask by voice', go: 'Ask', micFail: 'The microphone is not available in this window. Type your question instead.', close: 'Close',
-    revLab: 'KTZ revenue per year', revSub: '{t} per day × 365 days × {tar} per tonne', served: 'We carry {p}% of the volume: {t} per day × 365 × {tar}', verdict: 'Score',
+    revLab: 'KTZ revenue by 2040', revSub: '{r30} in 2030 · corridor IRR {irr} · rank {rk} of 4', served: 'We carry {p}% of the volume today · {r30} in 2030 · IRR {irr}', verdict: 'Score',
     approve: 'Approve', rework: 'Rework', reject: 'Reject', none: 'No cargo', noCargo: 'Select cargo in the panel below.', whyNone: 'No weak spots at the current settings.', whyPre: 'Weak spot — ',
     f1: { loco: 'not enough locomotives', paths: 'not enough train paths', pathsM: 'not enough paths for mixed trains', pathsS: 'not enough paths for container trains' },
     f2: 'little cargo: {mt} Mt a year against 6.3 in the FAGAS forecast', f3: 'some sections have no cost estimate', f4: 'transshipment at a gauge break', f5: 'investment {x} times that of the cheapest route',
@@ -665,7 +673,7 @@ var L = {
     cty: { kz: 'KAZAKHSTAN', ru: 'RUSSIA', uz: 'UZBEKISTAN', tm: 'TURKMENISTAN', af: 'AFGHANISTAN', pk: 'PAKISTAN', ir: 'IRAN', tj: 'TAJIK.', kg: 'KYRGYZSTAN' } },
   zh: { title: '跨阿富汗走廊', sub: '物流专家视图', ai: 'AI 界面', themeLab: '主题', light: '浅色', dark: '深色',
     ph: '询问线路、货物、换装', listen: '正在聆听…', micLab: '语音提问', go: '提问', micFail: '此窗口无法使用麦克风，请输入文字。', close: '关闭',
-    revLab: 'KTZ 年收入', revSub: '每日 {t} × 365 天 × 每吨 {tar}', served: '运出 {p}% 的货量：每日 {t} × 365 × {tar}', verdict: '评分',
+    revLab: '2040 年 KTZ 收入', revSub: '2030 年 {r30} · 走廊 IRR {irr} · 四条线路中第 {rk}', served: '目前运出 {p}% 的货量 · 2030 年 {r30} · IRR {irr}', verdict: '评分',
     approve: '批准', rework: '需完善', reject: '否决', none: '无货物', noCargo: '请在下方面板选择货物。', whyNone: '当前设置下没有薄弱环节。', whyPre: '薄弱环节 · ',
     f1: { loco: '机车不足', paths: '运行线不足', pathsM: '混编列车运行线不足', pathsS: '集装箱列车运行线不足' },
     f2: '货量偏少：每年 {mt} 百万吨，FAGAS 预测为 6.3', f3: '部分路段未估价', f4: '轨距衔接处需换装', f5: '投资是最便宜线路的 {x} 倍',
@@ -681,7 +689,7 @@ var L = {
     cty: { kz: '哈萨克斯坦', ru: '俄罗斯', uz: '乌兹别克斯坦', tm: '土库曼斯坦', af: '阿富汗', pk: '巴基斯坦', ir: '伊朗', tj: '塔吉克', kg: '吉尔吉斯斯坦' } },
   ar: { title: 'الممر العابر لأفغانستان', sub: 'عرض خبير اللوجستيات', ai: 'شاشة الذكاء الاصطناعي', themeLab: 'المظهر', light: 'فاتح', dark: 'داكن',
     ph: 'اسأل عن المسار والبضائع وإعادة الشحن', listen: 'أستمع…', micLab: 'اسأل بالصوت', go: 'اسأل', micFail: 'الميكروفون غير متاح في هذه النافذة. اكتب سؤالك.', close: 'إغلاق',
-    revLab: 'إيرادات KTZ سنوياً', revSub: '{t} يومياً × 365 يوماً × {tar} للطن', served: 'ننقل {p}% من الحجم: {t} يومياً × 365 × {tar}', verdict: 'التقييم',
+    revLab: 'إيرادات KTZ بحلول 2040', revSub: '{r30} في 2030 · IRR للممر {irr} · المرتبة {rk} من 4', served: 'ننقل {p}% من الحجم اليوم · {r30} في 2030 · IRR {irr}', verdict: 'التقييم',
     approve: 'موافقة', rework: 'يحتاج استكمالاً', reject: 'رفض', none: 'لا بضائع', noCargo: 'اختر البضائع في اللوحة أدناه.', whyNone: 'لا نقاط ضعف بالإعدادات الحالية.', whyPre: 'نقطة الضعف — ',
     f1: { loco: 'نقص في القاطرات', paths: 'نقص في مسارات الجدول', pathsM: 'نقص في مسارات القطارات المختلطة', pathsS: 'نقص في مسارات قطارات الحاويات' },
     f2: 'شحن قليل: {mt} مليون طن سنوياً مقابل 6.3 في توقع FAGAS', f3: 'مقاطع بلا تقدير تكلفة', f4: 'إعادة شحن عند تغيير عرض السكة', f5: 'الاستثمار أعلى بـ {x} مرة من أرخص مسار',
@@ -738,18 +746,19 @@ var MTH = {
     ['Сколько можем пропустить', 'Меньшее из двух: число ниток в сутки и парк локомотивов / (локомотивов на поезд × оборот локомотива).'],
     ['Оборот и парк', 'Оборот = (2 × плечо / скорость + простой) / 24. Плечо вагона — до первой перевалки, локомотива — до станции смены. Парк вагонов = вагонов в сутки × оборот.'],
     ['Перевалка', 'Стык колей появляется там, где 1520 мм встречается с другой колеёй. Стоимость = тонны в сутки × $2,6 × число стыков.'],
-    ['Доход', 'Вывезенные тонны в сутки × 365 × тариф за тонну. Вывезенные — то, что помещается в пропущенные поезда. При базовых значениях — 39,3 млн $ в год.'],
+    ['Доход КТЖ', 'Вывезенные тонны × путь по Казахстану × ставка КТЖ. Объём — прогноз КТЖ на 2030–2040 годы в пределах пропускной способности однопутки (14 пар поездов в сутки). Ползунок грузопотока пропорционально меняет прогноз (3 590 т — без изменений), ползунок тарифа — ставку КТЖ (43 $ за тонну = 0,026 $ за ткм на 1 650 км). При базовых значениях — 778 млн $ к 2040 году.'],
+    ['Четыре направления', 'При каждом изменении параметров и при каждом запросе пересчитываются все четыре направления: вложения, пропускная способность, сквозной тариф, доход КТЖ, NPV и IRR коридора. Сравнение — в конце отчёта.'],
     ['Оценка и вердикт', 'Сумма пяти оценок: обеспеченность перевозки 30%, объём груза к прогнозу FAGAS 20%, вложения к самому дешёвому маршруту 20%, полнота сметы 15%, отсутствие перевалок 15%. От 75% — «Одобрить», от 50% — «Доработать», ниже — «Отклонить».']],
     src: [
     ['Маршруты и вложения', 'Внутренняя информация (аналитическая записка по вариантам маршрута, 2026); карта коридоров ОЭС. Расстояния — по схеме. По одному варианту в документе две суммы: 6,9 и 5,957 млрд $.'],
     ['Грузы и нормы поезда', 'FAGAS «Мазари-Шариф — Герат», 10.02.2019: объёмы зерна, нефтепродуктов и контейнеров, груз на вагон, пределы массы и длины, цена перевалки.'],
     ['Оборот вагона', 'Метод чешского ТЭО SUDOP Praha, 2009.'],
     ['Локомотивы', 'Тепловоз Wabtec и электровоз Alstom KZ4AT — открытые данные.'],
-    ['Допущения', 'Тариф 30 $ за тонну, парк 30 локомотивов, 6 ниток, доли грузов вне FAGAS, веса оценки.'],
+    ['Допущения', 'Связь грузопотока в сутки с прогнозом КТЖ, ставка дисконтирования 8 %, парк 30 локомотивов, 6 ниток, доли грузов вне FAGAS, веса оценки.'],
     ['Тарифы и себестоимость', 'Проспект КТЖ на HKEX, 30.06.2026; Orda.kz о тарифах на зерно; Business Recorder — Pakistan Railways, 2024–2025 финансовый год.'],
     ['Рынки сбыта', 'FAO GIEWS, USDA FAS, WITS / UN Comtrade, Всемирный банк (Afghanistan Development Update, ноябрь 2026), МСХ РК — по исследованиям «Южные грузовые рынки» и «Казахстан в глобальных товарных потоках», 2026.'],
     ['Внутренние данные', 'Прогноз и отправки КТЖ, материалы правительства РК и документы для служебного пользования в навигаторе не называются — агенты помечают их как внутреннюю информацию.'],
-    ['Чего нет', 'NPV и IRR в этом виде не считаются — они в скачиваемом отчёте. Себестоимость КТЖ по направлениям и нитки графика пока не подключены.']] },
+    ['Чего нет', 'Второго пути в исходных документах нет, поэтому в модели его нет. Себестоимость КТЖ по направлениям и нитки графика пока не подключены.']] },
   en: { steps: [
     ['Freight flow → cargo', 'Daily flow is split between the selected cargo in the FAGAS proportions: grain 2,600, containers 520, oil products 470 t. The files give no share for other cargo; each gets the average share of these three. This is an assumption.'],
     ['Cargo → wagons', 'Wagons per day = tonnes per day / load per wagon. Hopper 74.5 t, tank 71.5 t, flat and covered 40 t, open wagon 155 t.'],
@@ -757,18 +766,19 @@ var MTH = {
     ['What we can run', 'The smaller of train paths per day and fleet / (locomotives per train × locomotive turnaround).'],
     ['Turnaround and fleet', 'Turnaround = (2 × leg / speed + dwell) / 24. The wagon leg runs to the first transshipment, the locomotive leg to the change station. Wagon fleet = wagons per day × turnaround.'],
     ['Transshipment', 'A gauge break appears where 1520 mm meets another gauge. Cost = tonnes per day × $2.6 × number of breaks.'],
-    ['Revenue', 'Tonnes carried per day × 365 × tariff per tonne. Carried means what fits into the trains we run. At the base settings: $39.3M a year.'],
+    ['KTZ revenue', 'Tonnes carried × haul across Kazakhstan × KTZ rate. Volume is the KTZ forecast for 2030–2040 within the single-track capacity (14 train pairs a day). The flow slider scales the forecast proportionally (3,590 t leaves it unchanged); the tariff slider scales the KTZ rate ($43 per tonne = $0.026 per tkm over 1,650 km). At the base settings: $778M by 2040.'],
+    ['Four routes', 'On every parameter change and every query all four routes are recalculated: investment, line capacity, through tariff, KTZ revenue, corridor NPV and IRR. The comparison closes the report.'],
     ['Score and verdict', 'Sum of five scores: transport secured 30%, cargo against the FAGAS forecast 20%, investment against the cheapest route 20%, cost completeness 15%, no transshipment 15%. From 75% Approve, from 50% Rework, below that Reject.']],
     src: [
     ['Routes and investment', 'Internal information (analytical note on route options, 2026); ECO corridor map. Distances from the scheme. The document gives two totals for one option: $6.9bn and $5.957bn.'],
     ['Cargo and train norms', 'FAGAS Mazar-i-Sharif — Herat study, 10.02.2019: grain, oil product and container volumes, load per wagon, weight and length limits, transshipment cost.'],
     ['Wagon turnaround', 'Method of the Czech feasibility study, SUDOP Praha, 2009.'],
     ['Locomotives', 'Wabtec diesel and Alstom KZ4AT electric: open-source data.'],
-    ['Assumptions', 'Tariff $30 per tonne, 30 locomotives, 6 train paths, shares of cargo outside FAGAS, score weights.'],
+    ['Assumptions', 'The link between the daily flow and the KTZ forecast, the 8% discount rate, 30 locomotives, 6 train paths, shares of cargo outside FAGAS, score weights.'],
     ['Tariffs and cost', 'KTZ prospectus on HKEX, 30.06.2026; Orda.kz on grain tariffs; Business Recorder on Pakistan Railways FY2024–25.'],
     ['Sales markets', 'FAO GIEWS, USDA FAS, WITS / UN Comtrade, World Bank (Afghanistan Development Update, November 2026), Kazakh Agriculture Ministry — via the Southern Freight Markets and Kazakhstan in Global Commodity Flows studies, 2026.'],
     ['Internal data', 'KTZ forecasts and shipments, Kazakh government materials and restricted documents are not named in the navigator; agents mark them as internal information.'],
-    ['Not covered', 'NPV and IRR are not calculated in this view; they are in the downloadable report. KTZ cost by direction and train paths are not connected yet.']] }
+    ['Not covered', 'The source documents contain no second track, so the model has none. KTZ cost by direction and train paths are not connected yet.']] }
 };
 var SP = { ru: 'ru-RU', en: 'en-US', zh: 'zh-CN', ar: 'ar-SA' };
 var KEY = 'ktz-nav';
@@ -776,7 +786,7 @@ var KEY = 'ktz-nav';
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { theme: 'dark', lang: 'ru', route: 'tk', flow: 3590, tariff: 30, cg: [true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false], dl: '',
+    this.state = { theme: 'dark', lang: 'ru', route: 'tk', flow: 3590, tariff: 43, cg: [true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false], dl: '',
       traction: 'diesel', nLoco: 1, prof: 'flat', gauge: '1520', swap: 'border', fleet: 30, paths: 6, shP: 1, speed: 40, dwell: 84, back: 0, shuttle: true,
       pop: null, draft: '', ans: null, mic: false, micErr: false };
   }
@@ -789,7 +799,7 @@ class Component extends DCLogic {
         if (sv.theme === 'light' || sv.theme === 'dark') p.theme = sv.theme;
         if (ROUTES[sv.route]) p.route = sv.route;
         if (sv.flow >= 1000 && sv.flow <= 10000) p.flow = Number(sv.flow);
-        if (sv.tariff >= 15 && sv.tariff <= 60) p.tariff = Number(sv.tariff);
+        if (sv.v === 2 && sv.tariff >= 15 && sv.tariff <= 60) p.tariff = Number(sv.tariff);
         if (sv.cg && sv.cg.length === 8) { var x = sv.cg.map(Boolean).concat(sv.cgx && sv.cgx.length === NCG - 8 ? sv.cgx.map(Boolean) : this.state.cg.slice(8)); if (x.indexOf(true) >= 0) p.cg = x; }
         this.setState(p);
       }
@@ -800,7 +810,7 @@ class Component extends DCLogic {
     if (!this.loaded) return;
     try {
       var s = this.state, prev = JSON.parse(window.localStorage.getItem(KEY) || '{}') || {};
-      window.localStorage.setItem(KEY, JSON.stringify(Object.assign(prev, { lang: s.lang, theme: s.theme, route: s.route, flow: s.flow, tariff: s.tariff, cg: s.cg.slice(0, 8), cgx: s.cg.slice(8) })));
+      window.localStorage.setItem(KEY, JSON.stringify(Object.assign(prev, { v: 2, ops: opsOf(s), lang: s.lang, theme: s.theme, route: s.route, flow: s.flow, tariff: s.tariff, cg: s.cg.slice(0, 8), cgx: s.cg.slice(8) })));
     } catch (e) {}
   }
   componentWillUnmount() { try { if (this.rec) this.rec.stop(); } catch (e) {} }
@@ -818,22 +828,11 @@ class Component extends DCLogic {
     } catch (e) { this.rec = null; this.setState({ mic: false, micErr: true }); }
   }
   download() {
-    var REP = { tk: { ru: '869064558ecf0ac13b46097e1c19d7d1', en: '48622bc2e032cc36722392615132b445' }, uk: { ru: '8d6d29bf6f62ee02446a06bea3aa58dc', en: '4723e9288b321d1baed45d45dd77a111' }, tg: { ru: '26c3733d6f45cfba26be3182e6e24343', en: '19d541f5a49d5e29d09acce74eab50f5' }, ug: { ru: '20e4316980888a512e199902be6be73c', en: '4cdc224e333027f4d8f27ce3c8dfc4c9' } };
-    var rr = REP[this.state.route] || REP.tk, self = this, url = '/_blob/' + (this.state.lang === 'ru' ? rr.ru : rr.en);
-    if (this.state.dl === 'busy') return;
+    var self = this, st = this.state;
+    if (st.dl === 'busy') return;
     this.setState({ dl: 'busy' });
-    fetch(url).then(function (r) { return r.json(); }).then(function (j) {
-      var bin = atob(j.pdf), n = bin.length, u8 = new Uint8Array(n);
-      for (var i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
-      var cl = window.claude;
-      var cap = cl && cl.use ? Promise.race([cl.use('downloads'), new Promise(function (res) { setTimeout(function () { res(null); }, 2500); })]) : Promise.resolve(null);
-      return cap.then(function (d) {
-        if (d) return d.save({ filename: j.filename, data: u8 });
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([u8], { type: 'application/pdf' })); a.download = j.filename;
-        document.body.appendChild(a); a.click(); a.remove();
-      });
-    }).then(function () { self.setState({ dl: '' }); }).catch(function (e) { self.setState({ dl: e && e.code === 'declined' ? '' : 'fail' }); });
+    window.KTZ.report({ p: { flow: st.flow, tariff: st.tariff, cg: st.cg, ops: opsOf(st) }, route: st.route, lang: st.lang, question: st.ans && st.ans.q ? st.ans.q : '' })
+      .then(function () { self.setState({ dl: '' }); }).catch(function () { self.setState({ dl: 'fail' }); });
   }
   answer(q) {
     var st = this.state, lg = st.lang === 'ru' ? 'ru' : 'en', T = L[lg], o = calc(st), R = o.R, t = String(q).toLowerCase(), ru = lg === 'ru';
@@ -861,18 +860,19 @@ class Component extends DCLogic {
         ru ? 'Локомотивов нужно ' + o.locosNeed + ', в парке ' + st.fleet + '. Порожний пробег — ' + f(o.empty, 0) + '%.' : o.locosNeed + ' locomotives are needed, ' + st.fleet + ' in the fleet. Empty running is ' + f(o.empty, 0) + '%.'],
         src: ru ? 'Источник: FAGAS, с. 53; метод оборота чешского ТЭО' : 'Source: FAGAS, p. 53; Czech feasibility study turnaround method' };
     }
-    var rev = money(o.total * o.share * 365 * st.tariff / 1e6, lg);
+    var FM = finOf(st), fx = FM.routes[st.route], rev = mny0(fx.kz40, lg), rev30 = mny0(fx.kz30, lg), rkN = FM.rank.score.indexOf(st.route) + 1;
+    var all4 = RID.map(function (id) { var r4 = ROUTES[id]; return T.cn[r4.via] + ' — ' + T.pn[r4.pn] + ' ' + mny0(FM.routes[id].kz40, lg); }).join('; ');
     if (/доход|тариф|выручк|revenue|tariff|income|收入|运价|إيراد|تعرفة/.test(t)) {
       return { q: ru ? 'Какой доход у КТЖ?' : 'What is the KTZ revenue?', lines: [
-        ru ? 'Доход КТЖ — ' + rev + ' в год: ' + tns(o.total * o.share, lg) + ' в сутки × 365 × ' + tar(st.tariff, lg) + ' за тонну.' : 'KTZ revenue is ' + rev + ' a year: ' + tns(o.total * o.share, lg) + ' a day × 365 × ' + tar(st.tariff, lg) + ' per tonne.',
-        ru ? 'Тариф за тонну задаёт ползунок. Для сравнения: транзитная ставка КТЖ — 0,026 $ за ткм (проспект КТЖ, HKEX, 2026), около 43 $ за тонну на 1 650 км. NPV, IRR и доход к 2040 году — в скачиваемом отчёте.' : 'The tariff per tonne is set by the slider. For comparison, the KTZ transit rate is $0.026 per tkm (KTZ prospectus, HKEX, 2026), about $43 per tonne over 1,650 km. NPV, IRR and 2040 revenue are in the downloadable report.'],
-        src: ru ? 'Источник: допущение модели; FAGAS для объёмов' : 'Source: model assumption; FAGAS for volumes' };
+        ru ? 'Доход КТЖ к 2040 году — ' + rev + ' в год, в 2030 году — ' + rev30 + '. Расчёт: вывезенные тонны × путь по Казахстану × ставка КТЖ ' + nf(fx.kzRate, 3, lg) + ' $ за ткм; объём ограничен однопуткой, ' + nf(fx.cap, 1, lg) + ' млн т в год.' : 'KTZ revenue by 2040 is ' + rev + ' a year, ' + rev30 + ' in 2030. Calculation: tonnes carried × haul across Kazakhstan × KTZ rate of $' + nf(fx.kzRate, 3, lg) + ' per tkm; volume is capped by the single track at ' + nf(fx.cap, 1, lg) + ' Mt a year.',
+        ru ? 'Все четыре направления при этих параметрах: ' + all4 + '. NPV и IRR по каждому — в отчёте, раздел сравнения.' : 'All four routes at these settings: ' + all4 + '. NPV and IRR for each are in the comparison section of the report.'],
+        src: ru ? 'Источник: проспект КТЖ, HKEX, 2026; внутренняя информация КТЖ; допущения модели' : 'Source: KTZ prospectus, HKEX, 2026; KTZ internal information; model assumptions' };
     }
     var sc = score(o), word = o.total === 0 ? T.none : sc >= 75 ? T.approve : sc >= 50 ? T.rework : T.reject;
     var cost = R.gaps ? (ru ? 'не меньше ' + f(R.cost, 2) + ' млрд $, ' + T.gl[R.gaps] : 'at least $' + f(R.cost, 2) + 'bn, ' + T.gl[R.gaps]) : (ru ? f(R.cost, 2) + ' млрд $ по записке' : '$' + f(R.cost, 2) + 'bn per the note');
     return { q: (ru ? 'Вердикт: ' : 'Verdict: ') + name, lines: [
-      word + ', ' + sc + '%. ' + (ru ? 'Доход КТЖ — ' + rev + ' в год.' : 'KTZ revenue: ' + rev + ' a year.'),
-      (ru ? 'Строительство: ' : 'Construction: ') + cost + '.',
+      word + ', ' + sc + '%. ' + (ru ? 'Доход КТЖ к 2040 году — ' + rev + ' в год, IRR коридора — ' + irrTxt(fx.irr, lg) + '. Место ' + rkN + ' из 4 направлений.' : 'KTZ revenue by 2040: ' + rev + ' a year, corridor IRR ' + irrTxt(fx.irr, lg) + '. Rank ' + rkN + ' of 4 routes.'),
+      (ru ? 'Строительство: ' : 'Construction: ') + cost + (ru ? '; с дозаполненной сметой и резервом 15 % — ' : '; with the completed estimate and 15% contingency: ') + bnv(fx.capA, lg) + '.',
       ru ? 'Грузы: ' + f(o.total, 0) + ' т в сутки, это ' + f(o.need, 1) + ' поезда в сутки. ' + (o.share < 1 ? 'Не обеспечиваем: ' + bind + '.' : 'Обеспечиваем полностью.') : 'Cargo: ' + f(o.total, 0) + ' t a day, that is ' + f(o.need, 1) + ' trains a day. ' + (o.share < 1 ? 'Not secured: ' + bind + '.' : 'Fully secured.'),
       (ru ? 'Стыки колей: ' : 'Gauge breaks: ') + sty + '.'],
       src: ru ? 'Источник: внутренняя информация; FAGAS, 2019' : 'Source: internal information; FAGAS, 2019' };
@@ -920,12 +920,12 @@ class Component extends DCLogic {
 
     /* карточка итога */
     var sc = score(o), lvl = sc >= 75 ? 'ok' : sc >= 50 ? 'mid' : 'no';
-    var served = o.total * o.share, revM = served * 365 * st.tariff / 1e6;
+    var served = o.total * o.share, FM = finOf(st), fx = FM.routes[st.route];
     var stykN = o.styk.map(function (x) { return cityN(x.c, lg) + ', ' + x.a + ' → ' + x.b; }).join('; ');
     var fs = [[o.share, T.w1[o.bind], fmt(T.w1s, { p: f(o.share * 100, 0) }), 'dn'], [Math.min(1, o.total / 17000), fmt(T.w2, { mt: f(o.total * 365 / 1e6, 1) }), T.w2s, 'dn'], [1 - (R.gaps || 0) / 8, fmt(T.w3, { n: R.gaps }), T.w3s, ''], [1 - 0.25 * o.styk.length, T.w4, stykN, ''], [6.018 / R.cost, fmt(T.w5, { x: f(R.cost / 6.018, 1) }), T.w5s, 'up']];
     fs.sort(function (a, b) { return a[0] - b[0]; });
     var a = Math.min(sc, 99.99) / 100 * 2 * Math.PI;
-    var card = { rev: money(revM, lg), sub: o.share < 1 ? fmt(T.served, { p: f(o.share * 100, 0), t: tns(served, lg), tar: tar(st.tariff, lg) }) : fmt(T.revSub, { t: tns(served, lg), tar: tar(st.tariff, lg) }),
+    var card = { rev: mny0(fx.kz40, lg), sub: fmt(o.share < 1 ? T.served : T.revSub, { p: f(o.share * 100, 0), r30: mny0(fx.kz30, lg), irr: irrTxt(fx.irr, lg), rk: FM.rank.score.indexOf(st.route) + 1 }),
       ringCls: 'r-' + lvl, arc: 'M50 8A42 42 0 ' + (a > Math.PI ? 1 : 0) + ' 1 ' + (50 + 42 * Math.sin(a)).toFixed(2) + ' ' + (50 - 42 * Math.cos(a)).toFixed(2),
       pct: sc + '%', aria: T.verdict + ': ' + sc + '%', cls: 'vw v-' + lvl,
       word: o.total === 0 ? T.none : lvl === 'ok' ? T.approve : lvl === 'mid' ? T.rework : T.reject,
@@ -965,7 +965,7 @@ class Component extends DCLogic {
     var cur = { tm: R.via === 't', uz: R.via === 'u', name: T.cn[R.via] + ' — ' + T.pn[R.pn] };
     var routesList = RID.map(function (id) {
       var r = ROUTES[id], x = id === st.route ? o : calc(Object.assign({}, st, { route: id })), s2 = score(x), l2 = s2 >= 75 ? 'ok' : s2 >= 50 ? 'mid' : 'no';
-      return { tm: r.via === 't', uz: r.via === 'u', name: T.cn[r.via] + ' — ' + T.pn[r.pn], sub: fmt(T.newKm, { km: r.newKm }) + ' · ' + T.gl[r.gaps], cost: T.cost[id],
+      return { tm: r.via === 't', uz: r.via === 'u', name: T.cn[r.via] + ' — ' + T.pn[r.pn], sub: fmt(T.newKm, { km: r.newKm }) + ' · ' + T.gl[r.gaps], cost: bnv(FM.routes[id].capA, lg),
         score: s2 + '%', sCls: 'v-' + l2, on: id === st.route, cls: id === st.route ? 'on' : '', pick: set({ route: id, pop: null, ans: null }) };
     });
     var cargo = st.cg.map(function (c, i) {
