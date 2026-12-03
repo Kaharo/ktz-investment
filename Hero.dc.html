@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Инвестиционный навигатор КТЖ — ИИ-экран</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+Arabic:wght@400;600;800&amp;family=Noto+Sans+SC:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4C9BFF}a:hover{color:#3CCBF4}
+.hv{--r1:12px;--r2:18px;position:relative;width:1600px;height:900px;overflow:hidden;font-family:'Manrope','Noto Sans Arabic','Noto Sans SC',system-ui,sans-serif;color:var(--ink);background:var(--grad);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;transition:color .35s}
+.hv *{box-sizing:border-box}
+.hv button,.hv input{font-family:inherit;color:inherit}
+.hv button:focus-visible,.hv input:focus-visible,.hv a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hv.light{--grad:radial-gradient(1100px 760px at 50% 40%,#FFFFFF 0%,#EEF4FA 48%,#D5E4F3 100%);--panel:rgba(255,255,255,.82);--bd:#D2DDE9;--bd2:#AFC0D2;--ink:#0B2545;--ink2:#2B4260;--mut:#56687D;--acc:#0057A6;--rh:#00A3E0;--accA:rgba(0,87,166,.10);--onacc:#FFFFFF;--new:#D98300;--newA:rgba(217,131,0,.12);--warn:#9A5200;--bad:#B93A0A}
+.hv.dark{--grad:radial-gradient(1100px 760px at 50% 40%,#103A6E 0%,#082448 46%,#04122A 100%);--panel:rgba(9,32,62,.78);--bd:#1F4270;--bd2:#34608F;--ink:#EAF2FB;--ink2:#C7D6E8;--mut:#9DB2CA;--acc:#4C9BFF;--rh:#3CCBF4;--accA:rgba(76,155,255,.16);--onacc:#04152B;--new:#FFC72C;--newA:rgba(255,199,44,.14);--warn:#FFC27D;--bad:#FF9C8A}
+.orbcv{position:absolute;left:0;top:0;width:1600px;height:900px;pointer-events:none}
+.top{position:absolute;left:0;right:0;top:0;height:76px;display:flex;align-items:center;gap:16px;padding:0 32px}
+.logo{height:50px;width:auto;display:block}
+.ttl{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.tseg{display:flex;border:1px solid var(--bd);border-radius:var(--r1);padding:3px;gap:2px;background:var(--panel)}
+.tseg button{border:0;background:transparent;border-radius:9px;padding:0 12px;font-size:12.5px;font-weight:700;color:var(--mut);cursor:pointer;display:flex;align-items:center;gap:6px;min-height:38px}
+.tseg button.on{background:var(--accA);color:var(--ink)}
+.eng{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--bd2);border-radius:var(--r1);background:var(--panel);font-size:13px;font-weight:700;color:var(--ink);text-decoration:none}
+.eng:hover{border-color:var(--acc);color:var(--acc)}
+.col{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:10px}
+.chip{border:1px solid var(--bd);background:var(--panel);border-radius:var(--r1);padding:0 16px;font-size:13px;font-weight:700;color:var(--ink2);min-height:44px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--acc);color:var(--ink)}
+.chip.on{border-color:var(--acc);background:var(--accA);color:var(--acc)}
+.lab{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.cap{font-size:15px;font-weight:600;color:var(--ink2)}
+.ask{position:absolute;left:360px;top:564px;width:880px;height:64px;display:flex;align-items:center;gap:8px;padding:0 10px 0 22px;border:1px solid var(--bd2);border-radius:var(--r2);background:var(--panel);box-shadow:0 18px 50px rgba(0,30,70,.22)}
+.ask input{flex:1;min-width:0;height:60px;border:0;background:transparent;font-size:17px;font-weight:600;color:var(--ink)}
+.ask input::placeholder{color:var(--mut);font-weight:500}
+.ib{width:44px;height:44px;flex:none;border-radius:var(--r1);border:1px solid var(--bd);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink2)}
+.ib:hover{border-color:var(--acc);color:var(--acc)}
+.ib.live{border-color:var(--bad);color:var(--bad)}
+.hv .go{width:auto;padding:0 18px;gap:8px;border:0;background:var(--acc);color:var(--onacc);font-size:14px;font-weight:800}
+.hv .go:hover{color:var(--onacc);filter:brightness(1.1)}
+.foot{position:absolute;left:0;right:0;bottom:20px;text-align:center;font-size:11.5px;font-weight:500;color:var(--mut)}
+.lng{position:absolute;right:28px;bottom:10px;display:flex;gap:2px;opacity:.75}
+.lng:hover{opacity:1}
+.lng button{border:0;background:transparent;border-radius:9px;min-width:42px;min-height:36px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--mut);cursor:pointer}
+.lng button.on{color:var(--ink);background:var(--accA)}
+.msg{font-size:12.5px;font-weight:600;color:var(--warn)}
+.qline{position:absolute;left:60px;top:112px;width:460px;display:flex;flex-direction:column;gap:6px}
+.qline b{font-size:20px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.cnt{position:absolute;left:60px;top:628px;width:460px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.cnt b{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.rows{position:absolute;left:560px;right:56px;display:flex;flex-direction:column}
+.ag{display:grid;grid-template-columns:28px 236px minmax(0,1fr) 330px;align-items:center;gap:14px;height:42px}
+.ag .no{font-size:11px;font-weight:700;color:var(--mut)}
+.ag .nm{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.ag .nm b{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ag .nm>span{font-size:11px;font-weight:500;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trk{position:relative;height:2px;background:var(--bd);border-radius:2px;direction:ltr}
+.trk i{position:absolute;left:0;top:0;height:2px;width:0;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--rh));animation:hgrow ease-in-out both}
+.ag.b .trk i{animation-name:hgrowb}
+.trk i::after{content:'';position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--rh);box-shadow:0 0 0 4px var(--accA),0 0 14px var(--rh)}
+.ag.wait .trk i::after{opacity:.35}
+.ag.run .trk i::after{animation:hpulse 1.1s ease-in-out infinite}
+.ag.ok .trk i::after{background:var(--acc);box-shadow:0 0 0 3px var(--accA)}
+.ag.warn .trk i{background:linear-gradient(90deg,var(--acc),var(--new))}
+.ag.warn .trk i::after{background:var(--new);box-shadow:0 0 0 3px var(--newA)}
+.ag.fin .trk i{animation:none;width:100%}
+@keyframes hpulse{0%,100%{box-shadow:0 0 0 3px var(--accA),0 0 10px var(--rh)}50%{box-shadow:0 0 0 7px var(--accA),0 0 20px var(--rh)}}
+@keyframes hgrow{0%{width:0}14%{width:11%}30%{width:17%}46%{width:43%}63%{width:49%}80%{width:78%}91%{width:84%}100%{width:100%}}
+@keyframes hgrowb{0%{width:0}20%{width:6%}33%{width:31%}55%{width:38%}68%{width:66%}85%{width:71%}100%{width:100%}}
+.ag .res{font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1.25;opacity:0;transform:translateX(-6px);transition:opacity .45s,transform .45s}
+.ag.ok .res,.ag.warn .res{opacity:1;transform:none}
+.ag.run .res{opacity:.75;transform:none;color:var(--mut);font-weight:500}
+.ag.warn .res{color:var(--warn)}
+.ag.orc{position:absolute;left:546px;right:42px;top:700px;height:66px;grid-template-columns:40px 224px minmax(0,1fr) 316px;border:1px solid var(--bd2);border-radius:var(--r2);background:var(--panel);padding:0 14px;animation:hin 1.2s cubic-bezier(.2,.7,.2,1) both}
+.ag.orc .oi{width:40px;height:40px;border-radius:var(--r1);border:1px solid var(--bd2);background:var(--accA);color:var(--acc);display:flex;align-items:center;justify-content:center}
+.ag.orc .nm b{font-size:15px;font-weight:800}
+.ag.orc .res{font-size:13px;font-weight:700;color:var(--ink)}
+.ag.orc.run .res{color:var(--mut);font-weight:500}
+.back{position:absolute;right:42px;top:786px}
+.ctr{position:absolute;left:0;right:0;top:250px;display:flex;flex-direction:column;align-items:center;gap:0;pointer-events:none}
+.ctr>span{font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+.ctr b{font-size:68px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.rev{position:absolute;left:0;right:0;top:470px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rev>b{font-size:54px;font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.rev>b small{font-size:22px;font-weight:700;color:var(--mut);margin-left:8px;letter-spacing:0}
+.rev em{font-style:normal;font-size:12px;font-weight:500;color:var(--mut)}
+.agsum{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink2);margin-top:2px}
+.agsum i{width:9px;height:9px;border-radius:50%;background:var(--rh);margin-left:10px}
+.agsum i:first-child{margin-left:0}
+.agsum i.wn{background:var(--new)}
+.acts{top:610px}
+.hv .chip.dwn{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.hv .chip.dwn:hover{filter:brightness(1.1);color:var(--onacc)}
+.cards{position:absolute;left:60px;top:672px;width:1480px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cd{position:relative;border:1px solid var(--bd);border-radius:var(--r2);background:var(--panel);padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-height:150px;text-align:start;animation:hin 1s cubic-bezier(.2,.7,.2,1) both;overflow:hidden}
+.cd::before{content:'';position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--rh),transparent);opacity:.7}
+.cd.rk::before{background:linear-gradient(90deg,transparent,var(--new),transparent)}
+.cd:nth-child(2){animation-delay:.12s}.cd:nth-child(3){animation-delay:.24s}.cd:nth-child(4){animation-delay:.36s}
+.cd .hd{display:flex;align-items:center;gap:12px}
+.cd .ic{flex:none;width:48px;height:48px;border-radius:var(--r1);border:1px solid var(--bd2);display:flex;align-items:center;justify-content:center;color:var(--acc);background:var(--accA)}
+.cd small{flex:1;min-width:0;font-size:12.5px;font-weight:700;line-height:1.3;color:var(--ink2);white-space:pre-line}
+.cd b{font-size:32px;font-weight:800;letter-spacing:-.025em;line-height:1;white-space:nowrap;direction:ltr}
+.cd>span{font-size:13px;font-weight:500;line-height:1.45;color:var(--ink2)}
+.cd.rk .ic{color:var(--new);background:var(--newA);border-color:var(--new)}
+.hv button.cd{cursor:pointer;font-family:inherit;color:var(--ink)}
+.hv button.cd:hover{border-color:var(--bd2)}
+.hv button.cd.on{border-color:var(--acc);background:var(--accA)}
+.cd .vr{font-size:12.5px;font-weight:800;color:var(--acc)}
+.cd.md .vr{color:var(--new)}
+.hv.rtl .ag .nm,.hv.rtl .ag .res,.hv.rtl .ask input,.hv.rtl .qline,.hv.rtl .cd span,.hv.rtl .cd small{direction:rtl;text-align:right}
+.top,.col,.ask,.qline,.cnt,.rows,.ctr,.rev,.foot{animation:hin 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ag.orc,.top,.col,.ask,.qline,.cnt,.rows,.ctr,.rev,.foot,.cd{animation:none}.trk i{animation-duration:.01s !important;animation-delay:0s !important}}
+/* v3: стекло и свет */
+.hv.dark{--panel:rgba(120,170,255,.06);--glass:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 46%,rgba(60,203,244,.07));--edge:rgba(255,255,255,.18);--glow:0 24px 70px rgba(0,10,36,.5),0 0 70px rgba(60,203,244,.06)}
+.hv.light{--panel:rgba(255,255,255,.5);--glass:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.4) 52%,rgba(0,163,224,.08));--edge:rgba(255,255,255,.95);--glow:0 24px 60px rgba(0,60,120,.14)}
+.chip,.ask,.cd,.ag.orc,.tseg,.eng,.par,.nq{background:var(--glass),var(--panel);-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35)}
+.ask,.cd,.ag.orc,.par{box-shadow:inset 0 1px 0 var(--edge),var(--glow)}
+.chip,.tseg,.eng,.nq{box-shadow:inset 0 1px 0 var(--edge)}
+.chip.on,.hv button.cd.on{background:var(--glass),var(--accA)}
+.fl{border-radius:2px;box-shadow:0 0 0 .5px var(--bd2);display:block;flex:none}
+.par{position:absolute;left:300px;top:722px;width:1000px;height:84px;border:1px solid var(--bd);border-radius:var(--r2);display:grid;grid-template-columns:1fr 1.25fr 1fr;animation:hin 1.2s cubic-bezier(.2,.7,.2,1) both}
+.pb{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 22px;min-width:0}
+.pb+.pb{border-inline-start:1px solid var(--bd)}
+.pb label,.pb .pl{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;color:var(--mut)}
+.pb label b{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.01em;direction:ltr}
+.rg{-webkit-appearance:none;appearance:none;width:100%;height:24px;margin:0;background:transparent;cursor:pointer;direction:ltr}
+.rg::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--acc),var(--rh))}
+.rg::-moz-range-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--acc),var(--rh))}
+.rg::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;margin-top:-7.5px;background:var(--ink);border:3px solid var(--rh);box-shadow:0 0 14px var(--rh)}
+.rg::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--ink);border:3px solid var(--rh);box-shadow:0 0 14px var(--rh)}
+.tg{display:flex;gap:8px}
+.tb{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 8px;border:1px solid var(--bd);border-radius:var(--r1);background:transparent;font-size:12.5px;font-weight:700;color:var(--mut);cursor:pointer;white-space:nowrap}
+.tb.on{border-color:var(--rh);color:var(--ink);background:var(--accA)}
+.nq{position:absolute;left:32px;top:92px;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:1px solid var(--rh);border-radius:var(--r1);font-size:14px;font-weight:800;color:var(--ink);cursor:pointer;animation:hin 1.2s cubic-bezier(.2,.7,.2,1) both}
+.nq:hover{color:var(--rh)}
+.back{display:flex;gap:10px}
+.ctr{top:218px}
+.foot{bottom:9px}
+.lng{bottom:4px}
+.lng button{min-height:30px}
+.ctr>span{font-size:16px}
+.ctr b{font-size:108px;text-shadow:0 0 40px rgba(60,203,244,.25)}
+.rev{top:496px;gap:3px}
+.rev>b{font-size:44px}
+.rev>b small{font-size:19px}
+.acts{top:616px}
+.cards{left:60px;top:676px;width:1480px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cd{flex-direction:row;align-items:center;gap:20px;min-height:86px;padding:12px 22px}
+.cd .hd{flex:none;gap:14px}
+.cd small{flex:none;width:138px}
+.cd b{font-size:42px;font-weight:800;min-width:206px;text-align:end;letter-spacing:-.03em}
+.cd>span{flex:1;min-width:0;font-size:12.5px;line-height:1.4}
+.cd .vr{display:block;font-size:13.5px;margin-bottom:2px}
+.hv.rtl .cd,.hv.rtl .pb{direction:rtl}
+.hv.rtl .nq svg{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){.par,.nq{animation:none}}
+/* v4: единая панель управления */
+.hv.dark{--pop:rgba(7,26,54,.96)}.hv.light{--pop:rgba(255,255,255,.97)}
+.dock{position:absolute;left:150px;top:676px;width:1300px;height:108px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;border:1px solid var(--bd);border-radius:var(--r2);background:var(--glass),var(--panel);-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);box-shadow:inset 0 1px 0 var(--edge),var(--glow);animation:hin 1.4s cubic-bezier(.2,.7,.2,1) .15s both}
+.db{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 26px;min-width:0;text-align:start;border:0;background:transparent;color:var(--ink)}
+.db+.db{border-inline-start:1px solid var(--bd)}
+.hv .dbtn{cursor:pointer;transition:background .3s}
+.hv .dbtn:first-child{border-radius:var(--r2) 0 0 var(--r2)}.hv .dbtn:last-child{border-radius:0 var(--r2) var(--r2) 0}
+.hv .dbtn:hover,.hv .dbtn.open{background:var(--accA)}
+.dl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.dl b{font-size:22px;font-weight:800;letter-spacing:-.01em;text-transform:none;color:var(--ink);direction:ltr}
+.chv{flex:none;align-self:center;color:var(--mut);transition:transform .35s}
+.dbtn.open .chv{transform:rotate(180deg);color:var(--rh)}
+.rt{display:flex;align-items:center;gap:12px;min-width:0}
+.stp{display:flex;align-items:center;gap:10px;min-width:0}
+.stp>span{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.2}
+.stp small{font-size:10.5px;font-weight:600;color:var(--mut);white-space:nowrap}
+.stp b{font-size:15.5px;font-weight:800;white-space:nowrap}
+.arw{flex:none;color:var(--rh)}
+.fl{border-radius:3px;box-shadow:0 0 0 1px var(--bd2)}
+.cis{display:flex;gap:5px}
+.cic{width:30px;height:30px;flex:none;border-radius:9px;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;color:var(--mut);opacity:.45}
+.cic.on{opacity:1;color:var(--rh);border-color:var(--rh);background:var(--accA)}
+.scrim{position:absolute;inset:0;border:0;background:rgba(2,10,24,.28);cursor:default;animation:fadein .35s ease both}
+.pop{position:absolute;bottom:236px;border:1px solid var(--bd2);border-radius:var(--r2);background:var(--pop);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);box-shadow:inset 0 1px 0 var(--edge),0 30px 90px rgba(0,8,30,.6);padding:14px;display:flex;flex-direction:column;gap:6px;animation:popin .4s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 100%}
+.pop.pr{left:150px;width:730px}.pop.pc{right:150px;width:476px}
+.ptl{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:4px 10px 8px}
+.prow{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 14px;border:1px solid transparent;border-radius:var(--r1);background:transparent;cursor:pointer;color:var(--ink);text-align:start}
+.prow:hover{background:var(--accA)}
+.prow.on{border-color:var(--rh);background:var(--accA)}
+.prow em{margin-inline-start:auto;font-style:normal;font-size:17px;font-weight:800;white-space:nowrap;direction:ltr}
+.prow.all{border-top:1px solid var(--bd);border-radius:0 0 var(--r1) var(--r1);color:var(--rh);min-height:54px}
+.prow.all b{font-size:14px;font-weight:800;color:var(--ink)}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ct{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:86px;border:1px solid var(--bd);border-radius:var(--r1);background:transparent;cursor:pointer;color:var(--mut);font-size:12.5px;font-weight:700;transition:border-color .25s,color .25s,background .25s}
+.ct:hover{border-color:var(--bd2);color:var(--ink)}
+.ct.on{border-color:var(--rh);color:var(--ink);background:var(--accA)}
+.ct.on svg{color:var(--rh)}
+@keyframes popin{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.hv.rtl .dock,.hv.rtl .pop{direction:rtl}
+.hv.rtl .arw{transform:scaleX(-1)}
+.hv.rtl .dbtn:first-child{border-radius:0 var(--r2) var(--r2) 0}.hv.rtl .dbtn:last-child{border-radius:var(--r2) 0 0 var(--r2)}
+@media (prefers-reduced-motion:reduce){.dock,.pop,.scrim{animation:none}}
+/* v5: выравнивание блоков панели по одной сетке */
+.dock{height:112px}
+.db{justify-content:flex-start;gap:0;padding:24px 26px 0}
+.dl{height:16px;margin-bottom:10px;align-items:center;white-space:nowrap}
+.rt,.cis{min-height:44px;align-items:center}
+.db:has(.rg){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:16px 44px;row-gap:10px;column-gap:18px;align-content:start}
+.db:has(.rg) .dl{display:contents}
+.db:has(.rg) .dl span{grid-column:1 / 3;grid-row:1;align-self:center;white-space:nowrap}
+.db:has(.rg) .dl b{grid-column:1;grid-row:2;align-self:center;white-space:nowrap;font-size:24px;min-width:92px}
+.db:has(.rg) .rg{grid-column:2;grid-row:2;align-self:center}
+.hv .ttl .t1{font-size:20px !important;font-weight:800 !important;color:var(--ink) !important}
+.hv .ttl .t2{font-size:12.5px !important;font-weight:500 !important;color:var(--mut) !important}
+.stp.cst{margin-inline-start:auto;text-align:end}
+.stp.cst>span{align-items:flex-end}
+.stp.cst b{font-size:18px;direction:ltr}
+/* v6: шар главный, панель тише и ниже */
+.ask{top:584px}
+.dock{left:200px;width:1200px;top:706px;height:86px;background:var(--panel);box-shadow:inset 0 1px 0 var(--edge)}
+.db{padding:13px 24px 0}
+.dl{margin-bottom:6px;font-size:10.5px}
+.rt,.cis{min-height:38px}
+.dock .stp b{font-size:14.5px}
+.db:has(.rg){grid-template-rows:16px 38px;row-gap:6px;column-gap:16px}
+.db:has(.rg) .dl b{font-size:20px;min-width:78px}
+.cic{width:27px;height:27px;border-radius:8px}
+.cis{gap:4px}
+.pop{bottom:206px}.pop.pr{left:200px}.pop.pc{right:200px}
+/* v7 */
+.ctr{top:214px}
+.ctr b{font-size:112px}
+.cd .hd{display:grid;grid-template-columns:48px 118px 198px;column-gap:14px;align-items:center}
+.cd small{width:auto;font-size:13px}
+.cd b{min-width:0;text-align:start;font-size:42px}
+.cd>span{font-size:13.5px;line-height:1.42;color:var(--ink2);padding-inline-start:18px;border-inline-start:1px solid var(--bd)}
+.nq{left:28px;top:88px;border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 8px;font-size:14px;font-weight:700;color:var(--ink2);min-height:44px}
+.nq:hover{color:var(--ink)}
+.hv button.ag{width:calc(100% + 20px);margin:0 -10px;padding:0 10px;border:0;border-radius:10px;background:transparent;text-align:start;cursor:pointer;color:var(--ink);font:inherit}
+.hv button.ag:hover{background:var(--accA)}
+.hv button.ag.sel{background:var(--accA);box-shadow:inset 0 0 0 1px var(--rh)}
+.trk{display:block}
+.ag .nm b{font-size:14.5px}
+.ag .res{font-size:13.5px}
+.cnt{top:612px}
+.srcc{position:absolute;left:60px;top:694px;width:440px;min-height:96px;border:1px solid var(--bd);border-radius:var(--r2);background:var(--glass),var(--panel);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 var(--edge);padding:14px 18px;display:flex;flex-direction:column;justify-content:center;gap:5px;animation:hin 1.2s cubic-bezier(.2,.7,.2,1) both}
+.srcc>b{font-size:16px;font-weight:800;line-height:1.3}
+.srcc .sx{font-size:13px;font-weight:500;line-height:1.4;color:var(--ink2)}
+.srcc .sx em{font-style:normal;font-weight:800;color:var(--rh);margin-inline-end:8px}
+.hv.rtl .srcc{direction:rtl}
+.nf{width:24px;height:16px;display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:800;color:var(--mut);border:1px dashed var(--bd2);box-shadow:none}
+.pop.pr{width:900px}
+/* v8: тише всё, что не главное */
+.ag .res{display:flex;flex-direction:column;gap:1px;line-height:1.2}
+.ag .res>.rs{font-size:10.5px;font-weight:500;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnt{top:628px}
+.cd .hd{grid-template-columns:44px 118px 168px}
+.cd .ic{width:44px;height:44px}
+.cd b{font-size:32px;letter-spacing:-.02em}
+.tseg{border-color:transparent;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;opacity:.55;transition:opacity .3s}
+.tseg:hover{opacity:1}
+.tseg button{min-height:34px;min-width:34px;padding:0;justify-content:center;font-size:0;gap:0}
+.eng{border-color:transparent;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;min-height:36px;padding:0 10px;font-size:13px;font-weight:600;color:var(--mut)}
+.eng:hover{border-color:transparent;color:var(--ink)}
+.acts{gap:4px}
+.acts .chip{background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;min-height:40px;padding:0 14px;font-weight:600;color:var(--mut);border-radius:0;border-width:0 0 2px}
+.acts .chip:hover{color:var(--ink);border-color:transparent}
+.acts .chip.on{background:none;color:var(--ink);border-color:var(--rh)}
+.hv .acts .chip.dwn{background:none;border:1px solid var(--bd2);border-radius:var(--r1);color:var(--ink);margin-inline-start:14px}
+.hv .acts .chip.dwn:hover{border-color:var(--rh);filter:none}
+.hv .go{width:44px;padding:0;gap:0}
+/* v9: панель без подложки и рамки, блоки разделены тонкими линиями; 16 грузов */
+.dock{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hv .dbtn:first-child,.hv .dbtn:last-child,.hv.rtl .dbtn:first-child,.hv.rtl .dbtn:last-child{border-radius:var(--r1)}
+.cmore{font-size:12px;font-weight:700;color:var(--mut);padding:0 4px;align-self:center}
+.pop.pc{width:560px}
+.ct{height:72px;gap:6px;font-size:12px}
+/* v10: итог — слева текущий коридор, справа альтернативы */
+.side{position:absolute;top:168px;width:380px;display:flex;flex-direction:column;gap:8px;padding:16px 18px;border:1px solid var(--bd);border-radius:var(--r2);background:var(--panel);text-align:start;animation:hin 1.2s cubic-bezier(.2,.7,.2,1) both}
+.side.cur{left:60px}
+.side.alt{left:1160px}
+.side>.sn{font-size:17px;font-weight:800;line-height:1.25;color:var(--ink);margin-bottom:4px}
+.side .fr{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--bd)}
+.side .fr>span{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.side .fr>b{font-size:17px;font-weight:800;color:var(--ink);white-space:nowrap;direction:ltr}
+.side .fr:first-of-type>b{color:var(--rh)}
+.side .ar{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:3px;padding:9px 0;border-top:1px solid var(--bd);text-align:start;cursor:pointer;min-height:44px}
+.side .ar:hover>.an{color:var(--rh)}
+.side .ar>.an{font-size:14px;font-weight:800;line-height:1.25;color:var(--ink)}
+.side .ar>.av{font-size:12px;font-weight:800;color:var(--acc);white-space:nowrap}
+.side .ar.md>.av{color:var(--warn)}
+.side .ar>.al{grid-column:1 / -1;font-size:12px;font-weight:600;color:var(--ink2)}
+.side>em{font-style:normal;font-size:11px;font-weight:500;line-height:1.35;color:var(--mut);border-top:1px solid var(--bd);padding-top:8px}
+/* v9: источники агентов */
+.hv .rows button.ag{height:42px}
+.hv .rows button.ag .res{text-align:start;min-width:0}
+.ag:not(.orc) .res>.rv{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srcc.sw{top:684px;gap:6px;min-height:0;max-height:178px;overflow:hidden;padding:12px 16px;animation:hin 1.2s cubic-bezier(.2,.7,.2,1) both}
+.srcc.sw>b{font-size:14px;line-height:1.3}
+.srcc .sl{display:flex;flex-direction:column;gap:5px}
+.srcc .si{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink2);min-width:0}
+.srcc .si>i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.srcc .si.k-doc>i{background:var(--rh)}
+.srcc .si.k-int>i{background:var(--new)}
+.srcc .si.k-mod>i{background:transparent;border:1.5px solid var(--mut)}
+.srcc .si.k-int .sn{color:var(--warn)}
+.srcc .si .no{font-size:10.5px;font-weight:700;color:var(--mut)}
+.srcc .si .sn{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srcc .si .sk{flex:none;font-size:10.5px;font-weight:600;color:var(--mut)}
+.srcc .si a{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;color:var(--rh)}
+.srcc .si a:hover{background:var(--accA)}
+.srcc .tl{font-size:12px;font-weight:700;color:var(--ink2)}
+.srcc .hn{font-size:11px;font-weight:500;color:var(--mut)}
+</style>
+</helmet>
+<div class="hv {{theme}} {{dirCls}}" style="width: 1600px; height: 900px">
+<canvas class="orbcv" ref="{{ cvRef }}" aria-hidden="true"></canvas>
+
+<div class="top">
+<img class="logo" src="/_blob/0abd367f9927f072894e85bc6be6aad0" alt="КТЖ">
+<div class="ttl"><div class="t1" style="font-size: 20px; font-weight: 800; line-height: 1.2">{{t.title}}</div><div class="t2" style="font-size: 12.5px; font-weight: 500; line-height: 1.3">{{t.sub}}</div></div>
+<div class="tseg">
+<button class="{{lightCls}}" onClick="{{ setLight }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"></path></svg>{{t.light}}</button>
+<button class="{{darkCls}}" onClick="{{ setDark }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>{{t.dark}}</button>
+</div>
+<a class="eng" href="V2.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></svg>{{t.eng}}</a>
+</div>
+
+<sc-if value="{{ isAsk }}" hint-placeholder-val="{{ true }}">
+<div class="col" style="top: 548px"><span class="cap">{{caption}}</span></div>
+<div class="ask">
+<input type="text" aria-label="{{t.ph}}" placeholder="{{t.ph}}" value="{{ q }}" onChange="{{ onQ }}" onKeyDown="{{ onKey }}">
+<button class="ib {{micCls}}" aria-label="{{t.micLab}}" onClick="{{ mic }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+<button class="ib go" aria-label="{{t.go}}" onClick="{{ send }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5v7a3 3 0 0 1-3 3H6M10 11l-4 4 4 4"></path></svg></button>
+</div>
+<div class="dock">
+<button class="db dbtn {{rOpen}}" aria-expanded="{{ popR }}" onClick="{{ togRoute }}">
+<span class="dl"><span>{{t.corr}}</span><svg class="chv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></span>
+<sc-if value="{{ selOne }}" hint-placeholder-val="{{ true }}"><span class="rt"><span class="stp"><sc-if value="{{ cur.tm }}" hint-placeholder-val="{{ true }}"><svg class="fl" width="24" height="16" viewBox="0 0 18 12" role="img" aria-label="TM"><rect width="18" height="12" fill="#00843D"></rect><rect x="2.500" width="3.500" height="12" fill="#C8102E"></rect><circle cx="10.500" cy="3.500" r="1.700" fill="#fff"></circle><circle cx="11.200" cy="3.300" r="1.400" fill="#00843D"></circle></svg></sc-if><sc-if value="{{ cur.uz }}" hint-placeholder-val="{{ false }}"><svg class="fl" width="24" height="16" viewBox="0 0 18 12" role="img" aria-label="UZ"><rect width="18" height="12" fill="#fff"></rect><rect width="18" height="3.700" fill="#0099B5"></rect><rect y="8.300" width="18" height="3.700" fill="#1EB53A"></rect><path d="M0 4h18M0 8h18" stroke="#CE1126" stroke-width=".5"></path></svg></sc-if><span><small>{{t.tr}}</small><b>{{cur.viaN}}</b></span></span><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"></path></svg><span class="stp"><svg class="fl" width="24" height="16" viewBox="0 0 18 12" role="img" aria-label="PK"><rect width="18" height="12" fill="#01411C"></rect><rect width="4.500" height="12" fill="#fff"></rect><circle cx="11.500" cy="6" r="2.600" fill="#fff"></circle><circle cx="12.300" cy="5.500" r="2.200" fill="#01411C"></circle></svg><span><small>{{t.pkl}}</small><b>{{cur.portN}}</b></span></span></span></sc-if>
+<sc-if value="{{ selCmp }}" hint-placeholder-val="{{ false }}"><span class="rt"><span class="stp"><span><small>{{t.allS}}</small><b>{{t.allR}}</b></span></span></span></sc-if>
+</button>
+<div class="db"><label class="dl" for="pf"><span>{{t.pf}}</span><b>{{flowTxt}}</b></label><input id="pf" class="rg" type="range" min="1000" max="10000" step="10" value="{{ flow }}" onChange="{{ onFlow }}"></div>
+<div class="db"><label class="dl" for="pt"><span>{{t.pt}}</span><b>{{tariffTxt}}</b></label><input id="pt" class="rg" type="range" min="15" max="60" step="1" value="{{ tariff }}" onChange="{{ onTariff }}"></div>
+<button class="db dbtn {{cOpen}}" aria-expanded="{{ popC }}" onClick="{{ togCargo }}">
+<span class="dl"><span>{{t.pc}} · {{cgCount}}</span><svg class="chv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></span>
+<span class="cis"><sc-for list="{{ cargoDock }}" as="c" hint-placeholder-count="3"><i class="cic {{c.cls}}"><sc-if value="{{ c.i0 }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V8M12 8c-2-1-3-2.500-3-5 2 .500 3 2 3 5zM12 8c2-1 3-2.500 3-5-2 .500-3 2-3 5zM12 13c-2 0-4-1-5-3M12 13c2 0 4-1 5-3M12 18c-2 0-4-1-5-3M12 18c2 0 4-1 5-3"></path></svg></sc-if><sc-if value="{{ c.i1 }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v10H3zM7.500 7v10M12 7v10M16.500 7v10"></path></svg></sc-if><sc-if value="{{ c.i2 }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.500 6 11a6 6 0 0 1-12 0c0-3.500 3-7 6-11z"></path></svg></sc-if><sc-if value="{{ c.i3 }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l1.500 4L16 20H8L6.500 8zM6.500 8h11M10 13h4"></path></svg></sc-if><sc-if value="{{ c.i4 }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 19v-6h6v6M13 19v-6h6v6M9 13V7h6v6"></path></svg></sc-if><sc-if value="{{ c.i5 }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.500 18a4 4 0 0 1-.800-7.900A5 5 0 0 1 16.500 9a4.500 4.500 0 0 1 0 9z"></path></svg></sc-if><sc-if value="{{ c.i6 }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l4.500-9 4 3.500 3-6.500L21 19z"></path></svg></sc-if><sc-if value="{{ c.i7 }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.500"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100"></path></svg></sc-if><sc-if value="{{ c.i8 }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v10l-7 4-7-4V7zM12 3v18M5 7l14 10M19 7L5 17"></path></svg></sc-if><sc-if value="{{ c.i9 }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10l2 13H5zM9 7V4h6v3M12 11v5M9.5 13.5h5"></path></svg></sc-if><sc-if value="{{ c.i10 }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"></path></svg></sc-if><sc-if value="{{ c.i11 }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v3l2 3v11H8V9l2-3zM8 13h8"></path></svg></sc-if><sc-if value="{{ c.i12 }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"></path></svg></sc-if><sc-if value="{{ c.i13 }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18a3 3 0 0 1 1-5 4 4 0 0 1 7-2 3 3 0 0 1 5 3 2.5 2.5 0 0 1 0 5z"></path></svg></sc-if><sc-if value="{{ c.i14 }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l2-5h6l2 5zM11 18l2-5h6l2 5zM7 13l2-5h6l2 5z"></path></svg></sc-if><sc-if value="{{ c.i15 }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h12M3 12h12M3 17h12M18 5a2 2 0 1 1 0 4 2 2 0 1 1 0-4zM18 10a2 2 0 1 1 0 4 2 2 0 1 1 0-4zM18 15a2 2 0 1 1 0 4 2 2 0 1 1 0-4z"></path></svg></sc-if></i></sc-for><sc-if value="{{ cgMore }}" hint-placeholder-val="{{ false }}"><span class="cmore">{{cgMoreTxt}}</span></sc-if></span>
+</button>
+</div>
+<sc-if value="{{ popAny }}" hint-placeholder-val="{{ false }}"><button class="scrim" aria-label="×" onClick="{{ closePop }}"></button></sc-if>
+<sc-if value="{{ popR }}" hint-placeholder-val="{{ false }}">
+<div class="pop pr"><div class="ptl">{{t.popR}}</div>
+<sc-for list="{{ routesList }}" as="r" hint-placeholder-count="4">
+<button class="prow {{r.cls}}" onClick="{{ r.pick }}"><span class="stp"><svg class="fl" width="24" height="16" viewBox="0 0 18 12" role="img" aria-label="KZ"><rect width="18" height="12" fill="#00AFCA"></rect><circle cx="9" cy="5.500" r="2.400" fill="#FEC50C"></circle><path d="M5 9.300q4 1.600 8 0" fill="none" stroke="#FEC50C" stroke-width=".8"></path></svg><span><small>{{t.st}}</small><b>{{t.kz}}</b></span></span><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"></path></svg><span class="stp"><sc-if value="{{ r.tm }}" hint-placeholder-val="{{ true }}"><svg class="fl" width="24" height="16" viewBox="0 0 18 12" role="img" aria-label="TM"><rect width="18" height="12" fill="#00843D"></rect><rect x="2.500" width="3.500" height="12" fill="#C8102E"></rect><circle cx="10.500" cy="3.500" r="1.700" fill="#fff"></circle><circle cx="11.200" cy="3.300" r="1.400" fill="#00843D"></circle></svg></sc-if><sc-if value="{{ r.uz }}" hint-placeholder-val="{{ false }}"><svg class="fl" width="24" height="16" viewBox="0 0 18 12" role="img" aria-label="UZ"><rect width="18" height="12" fill="#fff"></rect><rect width="18" height="3.700" fill="#0099B5"></rect><rect y="8.300" width="18" height="3.700" fill="#1EB53A"></rect><path d="M0 4h18M0 8h18" stroke="#CE1126" stroke-width=".5"></path></svg></sc-if><span><small>{{t.tr}}</small><b>{{r.viaN}}</b></span></span><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"></path></svg><span class="stp"><span class="fl nf" aria-hidden="true">AF</span><span><small>{{t.tr}}</small><b>{{t.af}}</b></span></span><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"></path></svg><span class="stp"><svg class="fl" width="24" height="16" viewBox="0 0 18 12" role="img" aria-label="PK"><rect width="18" height="12" fill="#01411C"></rect><rect width="4.500" height="12" fill="#fff"></rect><circle cx="11.500" cy="6" r="2.600" fill="#fff"></circle><circle cx="12.300" cy="5.500" r="2.200" fill="#01411C"></circle></svg><span><small>{{t.pkl}}</small><b>{{r.portN}}</b></span></span><span class="stp cst"><span><small>{{t.inv}}</small><b>{{r.cost}}</b></span></span></button>
+</sc-for>
+<button class="prow all {{cmpRowCls}}" onClick="{{ pickCmp }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M10 20V4M15 20v-7M20 20V8"></path></svg><b>{{t.cmpRow}}</b></button>
+</div>
+</sc-if>
+<sc-if value="{{ popC }}" hint-placeholder-val="{{ false }}">
+<div class="pop pc"><div class="ptl">{{t.popC}}</div><div class="cgrid">
+<sc-for list="{{ cargo }}" as="c" hint-placeholder-count="8"><button class="ct {{c.cls}}" aria-pressed="{{ c.on }}" onClick="{{ c.tog }}"><sc-if value="{{ c.i0 }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V8M12 8c-2-1-3-2.500-3-5 2 .500 3 2 3 5zM12 8c2-1 3-2.500 3-5-2 .500-3 2-3 5zM12 13c-2 0-4-1-5-3M12 13c2 0 4-1 5-3M12 18c-2 0-4-1-5-3M12 18c2 0 4-1 5-3"></path></svg></sc-if><sc-if value="{{ c.i1 }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v10H3zM7.500 7v10M12 7v10M16.500 7v10"></path></svg></sc-if><sc-if value="{{ c.i2 }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.500 6 11a6 6 0 0 1-12 0c0-3.500 3-7 6-11z"></path></svg></sc-if><sc-if value="{{ c.i3 }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l1.500 4L16 20H8L6.500 8zM6.500 8h11M10 13h4"></path></svg></sc-if><sc-if value="{{ c.i4 }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 19v-6h6v6M13 19v-6h6v6M9 13V7h6v6"></path></svg></sc-if><sc-if value="{{ c.i5 }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.500 18a4 4 0 0 1-.800-7.900A5 5 0 0 1 16.500 9a4.500 4.500 0 0 1 0 9z"></path></svg></sc-if><sc-if value="{{ c.i6 }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l4.500-9 4 3.500 3-6.500L21 19z"></path></svg></sc-if><sc-if value="{{ c.i7 }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.500"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100"></path></svg></sc-if><sc-if value="{{ c.i8 }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v10l-7 4-7-4V7zM12 3v18M5 7l14 10M19 7L5 17"></path></svg></sc-if><sc-if value="{{ c.i9 }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10l2 13H5zM9 7V4h6v3M12 11v5M9.5 13.5h5"></path></svg></sc-if><sc-if value="{{ c.i10 }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"></path></svg></sc-if><sc-if value="{{ c.i11 }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v3l2 3v11H8V9l2-3zM8 13h8"></path></svg></sc-if><sc-if value="{{ c.i12 }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"></path></svg></sc-if><sc-if value="{{ c.i13 }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18a3 3 0 0 1 1-5 4 4 0 0 1 7-2 3 3 0 0 1 5 3 2.5 2.5 0 0 1 0 5z"></path></svg></sc-if><sc-if value="{{ c.i14 }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l2-5h6l2 5zM11 18l2-5h6l2 5zM7 13l2-5h6l2 5z"></path></svg></sc-if><sc-if value="{{ c.i15 }}" hint-placeholder-val="{{ false }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h12M3 12h12M3 17h12M18 5a2 2 0 1 1 0 4 2 2 0 1 1 0-4zM18 10a2 2 0 1 1 0 4 2 2 0 1 1 0-4zM18 15a2 2 0 1 1 0 4 2 2 0 1 1 0-4z"></path></svg></sc-if><span>{{c.name}}</span></button></sc-for>
+</div></div>
+</sc-if>
+<div class="col" style="top: 808px"><span class="msg">{{micMsg}}</span></div>
+</sc-if>
+
+<sc-if value="{{ isSwarm }}" hint-placeholder-val="{{ false }}">
+<div class="qline"><span class="lab">{{t.question}}</span><b>{{asked}}</b></div>
+<div class="cnt"><span class="lab">{{t.swarm}}</span><b>{{doneN}} {{t.of}} {{allN}}</b></div>
+<div class="rows" style="top: {{rowTop}}px">
+<sc-for list="{{ agents }}" as="a" hint-placeholder-count="13">
+<button type="button" class="ag {{a.cls}}" onClick="{{ a.pick }}">
+<span class="no">{{a.no}}</span>
+<span class="nm"><b>{{a.name}}</b><span>{{a.note}}</span></span>
+<span class="trk"><i style="animation-duration: {{a.dur}}; animation-delay: {{a.del}}"></i></span>
+<span class="res"><span class="rv">{{a.res}}</span><span class="rs">{{a.src}}</span></span>
+</button>
+</sc-for>
+</div>
+<div class="srcc sw">
+<sc-if value="{{ hasPick }}" hint-placeholder-val="{{ false }}">
+<span class="lab">{{t.srcs}} · {{pk.name}}</span>
+<b>{{pk.res}}</b>
+<div class="sl">
+<sc-for list="{{ pk.items }}" as="it" hint-placeholder-count="3">
+<div class="si {{it.cls}}"><i></i><span class="sn">{{it.name}}</span><span class="sk">{{it.kind}}</span><sc-if value="{{ it.hasUrl }}" hint-placeholder-val="{{ false }}"><a href="{{it.url}}" target="_blank" rel="noopener noreferrer" aria-label="{{it.name}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a></sc-if></div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ noPick }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ feedOn }}" hint-placeholder-val="{{ true }}">
+<span class="lab">{{t.feed}}</span>
+<div class="sl">
+<sc-for list="{{ feed }}" as="f" hint-placeholder-count="3">
+<div class="si {{f.cls}}"><i></i><span class="no">{{f.no}}</span><span class="sn">{{f.name}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+<span class="tl">{{tallyTxt}}</span>
+<span class="hn">{{t.pickH}}</span>
+</sc-if>
+</div>
+<div class="ag orc {{orcCls}}">
+<span class="oi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><circle cx="4.500" cy="6" r="1.500"></circle><circle cx="4.500" cy="18" r="1.500"></circle><circle cx="19.500" cy="6" r="1.500"></circle><circle cx="19.500" cy="18" r="1.500"></circle><path d="M6 7l3.500 3M6 17l3.500-3M18 7l-3.500 3M18 17l-3.500-3"></path></svg></span>
+<div class="nm"><b>{{t.orcName}}</b><span>{{orcNote}}</span></div>
+<div class="trk"><i style="animation-duration: {{orcDur}}; animation-delay: {{orcDel}}"></i></div>
+<div class="res">{{orcRes}}</div>
+</div>
+<sc-if value="{{ allDone }}" hint-placeholder-val="{{ false }}">
+<div class="back"><button class="chip" onClick="{{ reset }}">{{t.again}}</button><button class="chip dwn" onClick="{{ toResult }}">{{t.toResult}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+<button class="nq" onClick="{{ reset }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>{{t.again}}</button>
+<div class="ctr"><span>{{verdict}}</span><b>{{scoreTxt}}</b></div>
+<div class="rev">
+<span class="lab">{{revLab}}</span>
+<b>{{t.revVal}}<small>{{t.perYear}}</small></b>
+<div class="agsum"><i class="ok"></i>{{sumOk}}<i class="wn"></i>{{sumWn}}</div>
+<em>{{t.revNote}}</em>
+</div>
+<div class="side cur">
+<span class="lab">{{t.curH}}</span>
+<b class="sn">{{curName}}</b>
+<sc-for list="{{ curFacts }}" as="f" hint-placeholder-count="5">
+<div class="fr"><span>{{f.l}}</span><b>{{f.v}}</b></div>
+</sc-for>
+</div>
+<div class="side alt">
+<span class="lab">{{t.altH}}</span>
+<sc-for list="{{ alts }}" as="a" hint-placeholder-count="3">
+<button type="button" class="ar {{a.cls}}" onClick="{{ a.pick }}"><span class="an">{{a.name}}</span><span class="av">{{a.verdict}}</span><span class="al">{{a.line}}</span></button>
+</sc-for>
+<em>{{t.altNote}}</em>
+</div>
+<div class="col acts">
+<button class="chip {{whyCls}}" onClick="{{ showWhy }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"></path></svg>{{t.tabRoute}}</button>
+<button class="chip {{riskCls}}" onClick="{{ showRisk }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.500"></path></svg>{{t.risks}}</button>
+<button class="chip {{cmpCls}}" onClick="{{ showCmp }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M10 20V4M15 20v-7M20 20V8"></path></svg>{{t.cmp}}</button>
+<button class="chip" onClick="{{ speak }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4zM16.500 9a4 4 0 0 1 0 6M19 6.500a7.500 7.500 0 0 1 0 11"></path></svg>{{t.say}}</button>
+<button class="chip" onClick="{{ toSwarm }}">{{t.trace}}</button>
+<button class="chip dwn" onClick="{{ download }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>{{dlText}}</button>
+</div>
+<sc-if value="{{ tabWhy }}" hint-placeholder-val="{{ false }}">
+<div class="cards">
+<div class="cd"><div class="hd"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="7" rx="7" ry="3"></ellipse><path d="M5 7v5c0 1.700 3.100 3 7 3s7-1.300 7-3V7M5 12v5c0 1.700 3.100 3 7 3s7-1.300 7-3v-5"></path></svg></div><small>{{t.c1c}}</small><b>{{k.c1v}}</b></div><span>{{k.c1t}}</span></div>
+<div class="cd"><div class="hd"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10"></path></svg></div><small>{{t.c2c}}</small><b>{{k.c2v}}</b></div><span>{{t.c2t}}</span></div>
+<div class="cd"><div class="hd"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"></path></svg></div><small>{{t.c3c}}</small><b>{{t.c3v}}</b></div><span>{{t.c3t}}</span></div>
+<div class="cd"><div class="hd"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"></path></svg></div><small>{{t.c4c}}</small><b>{{t.revVal}}</b></div><span>{{t.c4t}}</span></div>
+</div>
+</sc-if>
+<sc-if value="{{ tabRisk }}" hint-placeholder-val="{{ false }}">
+<div class="cards">
+<div class="cd rk"><div class="hd"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.500"></path></svg></div><small>{{t.r1c}}</small><b>{{k.r1v}}</b></div><span>{{k.r1t}}</span></div>
+<div class="cd rk"><div class="hd"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v18M17 3v18M7 8h10M7 16h10"></path></svg></div><small>{{t.r2c}}</small><b>{{t.r2v}}</b></div><span>{{t.r2t}}</span></div>
+<div class="cd rk"><div class="hd"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14M5 15h14M15 5L9 19"></path></svg></div><small>{{t.r3c}}</small><b>{{t.r3v}}</b></div><span>{{t.r3t}}</span></div>
+<div class="cd rk"><div class="hd"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.700 3.100 3 7 3M5 12v6c0 1.700 3.100 3 7 3M19 6v4"></path><circle cx="18" cy="17" r="3.500"></circle><path d="M18 15.500V17l1 1"></path></svg></div><small>{{t.r4c}}</small><b>{{t.r4v}}</b></div><span>{{t.r4t}}</span></div>
+</div>
+</sc-if>
+<sc-if value="{{ tabCmp }}" hint-placeholder-val="{{ false }}">
+<div class="cards">
+<sc-for list="{{ cmp }}" as="c" hint-placeholder-count="4">
+<button class="cd {{c.cls}}" onClick="{{ c.pick }}"><div class="hd"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"></path></svg></div><small>{{c.name}}</small><b>{{c.cost}}</b></div><span><span class="vr">{{c.verdict}}</span>{{c.text}}</span></button>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+
+<div class="foot">{{t.foot}}</div>
+<div class="lng" role="group" aria-label="Language"><button class="{{ruCls}}" onClick="{{ setRu }}">RU</button><button class="{{enCls}}" onClick="{{ setEn }}">EN</button><button class="{{zhCls}}" onClick="{{ setZh }}">中文</button><button class="{{arCls}}" onClick="{{ setAr }}">عربي</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":true},"points":{"editor":"range","default":7000,"min":2000,"max":14000,"step":500},"speed":{"editor":"range","default":1,"min":0.5,"max":2,"step":0.1},"$preview":{"width":1600,"height":900}}'>
+class Component extends DCLogic {
+constructor() {
+super(...arguments);
+this.state = { theme: null, lang: 'ru', phase: 'idle', q: '', asked: '', done: {}, tab: 'why', mode: 'route', route: 'tk', mic: false, micErr: false, think: 0, tick: 0, orc: false, review: false, dl: '', flow: 3590, tariff: 30, cg: [true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false], sel: 'tk', custom: false, pop: null, fin: false, pick: null };
+this.timers = [];
+this.cx = 800; this.cy = 304; this.R = 120; this.gl = 0; this.hole = 0;
+this.t0 = 0; this.tRes = 0;
+this.cvRef = (el) => { if (el) this.cv = el; };
+this.PDF = { ru: '/_blob/b2ba1fb35b13314444184457c475c496', en: '/_blob/635289ffc89ba3249f12db0f224e9ce7' };
+this.KIND = [0, 5, 2, 0, 0, 3, 4, 1, 0, 3, 3, 2, 2, 4, 4, 1];
+// источники агентов: pub — открытый (с названием и ссылкой), doc — документ проекта, int — для служебного пользования (не называем), mod — допущение модели
+this.SRCS = {ktzfc: { k: 'int', ru: "Прогноз КТЖ 2030–2040", en: "KTZ forecast 2030–2040", u: '' }, ktztr: { k: 'int', ru: "Отправки транзита КТЖ 2024–2026", en: "KTZ transit shipments 2024–2026", u: '' }, gov: { k: 'int', ru: "Материалы правительства РК", en: "Kazakh government materials", u: '' }, bosh: { k: 'int', ru: "Записка «Боштранслойиха», 2026", en: "Boshtransloyiha note, 2026", u: '' }, mkt: { k: 'doc', ru: "Исследования «Южные грузовые рынки» и «Казахстан в глобальных потоках», 2026", en: "Southern Freight Markets and Kazakhstan in Global Flows studies, 2026", u: '' }, fagas: { k: 'doc', ru: "FAGAS, ТЭО Мазари-Шариф — Герат, 2019", en: "FAGAS, Mazar-i-Sharif — Herat study, 2019", u: '' }, sudop: { k: 'doc', ru: "SUDOP Praha, ТЭО, 2009", en: "SUDOP Praha study, 2009", u: '' }, eco: { k: 'doc', ru: "Карта коридоров ОЭС", en: "ECO corridor map", u: '' }, hkex: { k: 'pub', ru: "Проспект КТЖ, HKEX, 2026", en: "KTZ prospectus, HKEX, 2026", u: 'https://www1.hkexnews.hk/app/sehk/2026/108706/a134799/sehk26063003560.pdf' }, ktzar: { k: 'pub', ru: "Годовой отчёт КТЖ 2025", en: "KTZ annual report 2025", u: 'https://www.railways.kz/media/filer_public/c4/1b/c41bf795-5dee-4a4b-88c3-6f3b3a27c488/2025_annual_report.pdf' }, kazinf: { k: 'pub', ru: "Kazinform: перевозки КТЖ 2025", en: "Kazinform: KTZ traffic 2025", u: 'https://logs.qazinform.com/ru/perevozki-rastut-tranzit-usilivaetsya-kak-razvivaetsya-zheleznodorozhnaya-otrasl-b199a486' }, orda: { k: 'pub', ru: "Orda.kz: тарифы КТЖ на зерно", en: "Orda.kz: KTZ grain tariffs", u: 'https://en.orda.kz/ktz-seeks-to-gradually-raise-grain-transport-tariffs-after-reporting-loss-8848/' }, brec: { k: 'pub', ru: "Business Recorder: Pakistan Railways FY25", en: "Business Recorder: Pakistan Railways FY25", u: 'https://www.brecorder.com/news/amp/40372312' }, dawn: { k: 'pub', ru: "Dawn: ставки порта Карачи", en: "Dawn: Karachi port charges", u: 'https://www.dawn.com/news/1816884' }, pmkz: { k: 'pub', ru: "Правительство РК: Тургунди — Герат", en: "Kazakh government: Torghundi — Herat", u: 'https://primeminister.kz/en/news/kazakhstan-and-afghanistan-agree-on-turkundi-herat-railway-construction-29970' }, arab: { k: 'pub', ru: "Arab News: финансирование дороги УЗ–АФ–ПК", en: "Arab News: UAP railway financing", u: 'https://www.arabnews.pk/pakistan/pakistan-proposes-financing-drive-for-railway-to-uzbekistan-through-afghanistan-3002606' }, mtc: { k: 'pub', ru: "Минтранс РК: меморандум с Пакистаном, 01.10.2026", en: "Kazakh Transport Ministry: MoU with Pakistan, 01.10.2026", u: '' }, fao: { k: 'pub', ru: "FAO GIEWS: Афганистан, 2026", en: "FAO GIEWS: Afghanistan, 2026", u: 'https://www.fao.org/giews/countrybrief/country.jsp?code=AFG' }, usda: { k: 'pub', ru: "USDA FAS: Grain World Markets, 10.2026", en: "USDA FAS: Grain World Markets, Oct 2026", u: 'https://apps.fas.usda.gov/psdonline/circulars/grain.pdf' }, wits: { k: 'pub', ru: "WITS / UN Comtrade: импорт Пакистана", en: "WITS / UN Comtrade: Pakistan imports", u: 'https://wits.worldbank.org/' }, wbadu: { k: 'pub', ru: "Всемирный банк: Afghanistan Development Update, 11.2026", en: "World Bank: Afghanistan Development Update, Nov 2026", u: 'https://thedocs.worldbank.org/en/doc/f2bc573d321cea645142da37660c6d78-0280012026/original/Fall-ADU-November-2026-Full-Final.pdf' }, moa: { k: 'pub', ru: "МСХ РК: экспорт зерна, 03.11.2026", en: "Kazakh Agriculture Ministry: grain exports, 03.11.2026", u: 'https://www.gov.kz/org/moa/press/news/details/1322488?lang=ru' }, ofac: { k: 'pub', ru: "OFAC: санкционные программы", en: "OFAC: sanctions programs", u: 'https://ofac.treasury.gov/sanctions-programs-and-country-information' }, mod: { k: 'mod', ru: "Допущение модели навигатора", en: "Navigator model assumption", u: '' }};
+this.AS = [['ktzfc',  'gov',  'ktztr',  'kazinf'],  ['fao',  'usda',  'wits',  'wbadu',  'moa',  'mkt'],  ['fagas',  'sudop'],  ['fagas',  'brec',  'mod'],  ['eco',  'gov',  'bosh',  'mtc'],  ['bosh',  'gov',  'pmkz'],  ['fagas',  'mod'],  ['bosh',  'gov',  'fagas',  'arab',  'mod'],  ['hkex',  'orda',  'brec',  'mod'],  ['hkex',  'ktzar',  'mod'],  ['gov',  'dawn',  'mod'],  ['gov',  'pmkz',  'arab'],  ['bosh',  'ktzfc',  'wbadu',  'ofac']];
+this.RID = ['tk', 'uk', 'tg', 'ug'];
+// score — как в виде логиста при базовых параметрах; модель навигатора (rep/model.py, дозаполненная смета, ставка 8 %%): CAPEX млрд $, однопутка млн т/год, доход КТЖ 2040 млн $, сквозной тариф $/т, IRR коридора %%
+this.RT = { tk: { gaps: 3, score: 75, km: '1 027', capA: 9.45, capB: 6.02, capG: 3.74, cap: 16.2, kz: 778, tt: 139, irr: 8.4 }, uk: { gaps: 0, score: 76, km: '842', capA: 10.07, capB: 7.96, cap: 16.2, kz: 840, tt: 146, irr: 7.4 }, tg: { gaps: 1, score: 74, km: '1 450', capA: 12.04, capB: 9.97, cap: 17.5, kz: 829, tt: 123, irr: 5.4 }, ug: { gaps: 0, score: 73, km: '2 065', capA: 15.14, capB: 13.17, cap: 17.5, kz: 896, tt: 163, irr: 6.5 } };
+this.SETS = { route: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], risk: [0, 3, 5, 7, 10, 11, 12], cmp: [0, 4, 5, 6, 7, 8, 9, 12] };
+this.WARN = [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1];
+this.SP = { ru: 'ru-RU', en: 'en-US', zh: 'zh-CN', ar: 'ar-SA' };
+this.L = {
+ru: {
+title: 'Инвестиционный навигатор', sub: 'Оценка привлекательности проектов перевозки', light: 'Светлая', dark: 'Тёмная', eng: 'Вид логиста',
+idle: 'Спросите голосом или текстом', ph: 'Спросите об инвестиционной привлекательности маршрута', micLab: 'Спросить голосом', go: 'Спросить',
+micFail: 'Микрофон в этом окне недоступен. Введите вопрос текстом.',
+th: ['Разбираю вопрос…', 'Читаю документы проекта…', 'Собираю рой: агентов — {n}…'],
+exLab: 'Трансафганский коридор · оценить маршрут', exA: 'Оцени Трансафганский коридор: {route}', exCmp: 'Сравнить четыре маршрута', exCmpQ: 'Сравни четыре маршрута Трансафганского коридора',
+rn: { tk: 'через Туркменистан в порт Карачи', uk: 'через Узбекистан в порт Карачи', tg: 'через Туркменистан в порт Гвадар', ug: 'через Узбекистан в порт Гвадар' },
+cost: ['6,0 млрд $', '8,0 млрд $', '10,0 млрд $', '13,2 млрд $'], diff: ['', '1,94 млрд $', '3,95 млрд $', '7,15 млрд $'], km: 'км',
+question: 'Вопрос', swarm: 'Рой агентов', of: 'из', toResult: 'К итогу',
+approve: 'Одобрить', rework: 'Доработать', revLab: 'Прогноз дохода КТЖ · {route}', revVal: '39,3 млн $', perYear: 'в год',
+revNote: 'Демо-расчёт. Тариф и оценка — допущения до подключения данных КТЖ за 5 лет.',
+tabRoute: 'Маршрут', risks: 'Риски', cmp: 'Сравнение', say: 'Озвучить', trace: 'Ход агентов', again: 'Новый вопрос', dl: 'Скачать отчёт', dlBusy: 'Готовлю файл…', dlFail: 'Скачивание недоступно',
+sumOk: '{n} агентов подтверждают', sumWn: '{n} ждут данных',
+c1c: 'Вложения\nв строительство', c1best: 'Самый дешёвый из четырёх маршрутов. Следующий по цене дороже на 1,94 млрд $', c1other: 'Место {rank} из 4 по стоимости. Дороже самого дешёвого маршрута на {diff}',
+c2c: 'Новый путь\nпостроить', c2t: 'Остальная часть маршрута идёт по действующим линиям. Вход с запада: Аксарайская — Бейнеу',
+c3c: 'Грузовая база\nв сутки', c3v: '3 590 т', c3t: 'Зерно 2 600 т, контейнеры 520 т, нефтепродукты 470 т. Транзит и экспорт Казахстана',
+c4c: 'Доход КТЖ\nв год', c4t: '3 590 т × 365 дней × 30 $ за тонну. Тариф — допущение, в демо одинаков для всех маршрутов',
+r1c: 'Участки\nбез сметы', g: { 3: '3 участка', 1: '1 участок', 0: '0 участков' }, gt: { 3: 'Нет стоимости: Тургунди — Герат, Кандагар — Чаман и ремонт сети Пакистана. Сумма вложений — нижняя граница', 1: 'Нет стоимости участка Тургунди — Герат. Сумма вложений — нижняя граница', 0: 'Все участки маршрута оценены в исходной записке' },
+r2c: 'Смена\nколеи', r2v: '+2,6 $/т', r2t: 'Колея 1520 мм до границы и 1676 мм в Пакистане. Каждая перегрузка добавляет стоимость и простой',
+r3c: 'Расхождение\nв источнике', r3v: '0,94 млрд $', r3t: 'В записке по одному варианту стоят две суммы: 6,9 и 5,957 млрд $. Нужна сверка с авторами',
+r4c: 'Данные КТЖ\nподключены', r4v: '3 из 5 лет', r4t: 'Загружены отправки транзита 2024 — октябрь 2026. Себестоимости по направлениям и ниток графика пока нет',
+cmpT: 'Новый путь {km} км. {g}', cg: { 3: 'Три участка без сметы', 1: 'Один участок без сметы', 0: 'Смета полная' },
+orcName: 'Оркестратор', orcNote: 'сводит заключения ({n}) и принимает решение', orcRun: ['сводит заключения агентов…', 'взвешивает риски и пробелы в данных…'], orcRes: '{ok} подтверждают, {wn} ждут данных. Решение: {v}, {s} %',
+foot: 'Демо-прототип. Цифры взяты из файлов проекта, допущения перечислены в «Методике» вида логиста.',
+sayT: '{route}. Вердикт: {v}, {s} процентов. Вложения в строительство — {cost}. Прогноз дохода КТЖ — {rev} в год.',
+pf: 'Грузопоток в сутки', pc: 'Грузы', pt: 'Тариф за тонну', cgn: ['Зерно', 'Контейнеры', 'Нефтепродукты', 'Удобрения', 'Цемент', 'Хлопок', 'Руда', 'Техника', 'Сера', 'Мука', 'Сахар', 'Растит. масло', 'Химия', 'Уголь', 'Металлы', 'Лес'], wg: ['хоппер', 'платформа', 'цистерна', 'крытый вагон', 'полувагон', 'фитинговая платформа'], st: 'Старт', kz: 'Казахстан', tr: 'Транзит', pkl: 'Порт · Пакистан', cn: { t: 'Туркменистан', u: 'Узбекистан' }, pn: { k: 'Карачи', g: 'Гвадар' }, corr: 'Коридор · Трансафганский', af: 'Афганистан', srcL: 'Источник', sF: 'Исследование FAGAS, 2019', sN: 'Записка «Боштранслойиха», 2026', sE: 'Карта коридоров ОЭС', sM: 'Допущение модели, в файлах нет', sX: 'В четырёх файлах не найдено', pg: 'с.', pick: 'Нажмите на агента, чтобы увидеть источник', inv: 'Вложения в строительство', popR: 'Маршрут коридора', popC: 'Что везём', cmpRow: 'Сравнить все четыре маршрута', allR: 'Все четыре маршрута', allS: 'Сравнение', sel: 'выбрано', c3f: 'Транзит и экспорт Казахстана: {cargo}', c4f: '{flow} × 365 дней × {tariff} за тонну. Тариф — допущение, в демо одинаков для всех маршрутов', a0f: '{flow} в сутки', a8f: '{rev} в год при {tariff} за тонну',
+gl: { 3: '3 участка без сметы', 1: '1 участок без сметы', 0: 'смета полная' },
+curH: 'Текущий коридор', altH: 'Альтернативы при тех же допущениях', fCap: 'Вложения с резервом', fLine: 'Однопутка, на юг', fTt: 'Тариф до порта, за тонну', fKz: 'Доход КТЖ к 2040 году', fIrr: 'Доходность коридора, IRR', altL: 'КТЖ {kz} · вложения {cap} · IRR {irr}', altNote: 'Прогноз груза, тарифы и ставка 8 % одинаковы для всех вариантов. Нажмите на вариант, чтобы открыть его.', rd: 'читаю', srcs: 'Источники', sInt: 'Внутренняя информация', sMod: 'Допущение модели', feed: 'Агенты сейчас читают', tally: 'Источники: {p} открытых · {d} документов проекта · {i} внутренних', pickH: 'Нажмите на агента, чтобы увидеть его источники', kPub: 'открытый', kDoc: 'документ проекта', kInt: 'для служебного пользования', kMod: 'допущение', capxA: '{a} с резервом, {b} по записке', capxG: '{a}; правительство: {g}',
+A: [
+["Грузовая база", "прогноз и факт перевозок", "{flow} в сутки · 35 млн т/год к 2040"],
+["Рынки сбыта", "спрос Афганистана, Пакистана, Ирана", "Афганистан: 4,6 млн т зерна в год"],
+["Вагоны и поезда", "род вагона и масса состава", "{wagons}"],
+["Пропускная способность", "однопутная линия, 14 пар в сутки", "{cap} на юг, спрос выше с 2034"],
+["Вариант маршрута", "путь от Бейнеу до порта", "{route}"],
+["Новое строительство", "участки без действующей линии", "{km} км нового пути, {gl}"],
+["Совместимость колеи", "стыки 1520 и 1676 мм", "2,6 $ на тонну за каждую перегрузку"],
+["Капитальные вложения", "стоимость строительства", "{capx}"],
+["Тариф и себестоимость", "ставки по странам", "до порта {tt} за т; КТЖ 0,026 $/ткм"],
+["Доход КТЖ", "выручка от коридора", "{rev} в год · к 2040 по модели {kz}"],
+["Порты", "Карачи и Гвадар", "управление при инвестициях, мощности н/д"],
+["График реализации", "этапы и сроки", "стройка 2027–2029, движение с 2030"],
+["Риски и достоверность", "расхождения, санкции", "оценки CAPEX расходятся в 2,5 раза"]
+]
+},
+en: {
+title: 'Investment Navigator', sub: 'Investment appraisal of rail freight projects', light: 'Light', dark: 'Dark', eng: 'Logistics view',
+idle: 'Ask by voice or text', ph: 'Ask about the investment case for a route', micLab: 'Ask by voice', go: 'Ask',
+micFail: 'The microphone is not available in this window. Type your question instead.',
+th: ['Parsing the question…', 'Reading the project documents…', 'Assembling the swarm: {n} agents…'],
+exLab: 'Trans-Afghan corridor · assess a route', exA: 'Assess the Trans-Afghan corridor: {route}', exCmp: 'Compare the four routes', exCmpQ: 'Compare the four routes of the Trans-Afghan corridor',
+rn: { tk: 'via Turkmenistan to the port of Karachi', uk: 'via Uzbekistan to the port of Karachi', tg: 'via Turkmenistan to the port of Gwadar', ug: 'via Uzbekistan to the port of Gwadar' },
+cost: ['$6.0bn', '$8.0bn', '$10.0bn', '$13.2bn'], diff: ['', '$1.94bn', '$3.95bn', '$7.15bn'], km: 'km',
+question: 'Question', swarm: 'Agent swarm', of: 'of', toResult: 'To the result',
+approve: 'Approve', rework: 'Rework', revLab: 'KTZ revenue forecast · {route}', revVal: '$39.3M', perYear: 'per year',
+revNote: 'Demo estimate. The tariff and the score are assumptions until 5 years of KTZ data are connected.',
+tabRoute: 'Route', risks: 'Risks', cmp: 'Comparison', say: 'Read aloud', trace: 'Agent trace', again: 'New question', dl: 'Download report', dlBusy: 'Preparing the file…', dlFail: 'Download unavailable',
+sumOk: '{n} agents confirm', sumWn: '{n} need data',
+c1c: 'Construction\ninvestment', c1best: 'The cheapest of the four routes. The next one costs $1.94bn more', c1other: 'Ranked {rank} of 4 by cost. {diff} more than the cheapest route',
+c2c: 'New line\nto build', c2t: 'The rest of the route runs on existing lines. Entry from the west: Aksaraiskaya — Beyneu',
+c3c: 'Freight base\nper day', c3v: '3,590 t', c3t: 'Grain 2,600 t, containers 520 t, oil products 470 t. Transit and Kazakhstan exports',
+c4c: 'KTZ revenue\nper year', c4t: '3,590 t × 365 days × $30 per tonne. The tariff is an assumption and is the same for all routes in the demo',
+r1c: 'Sections with\nno estimate', g: { 3: '3 sections', 1: '1 section', 0: '0 sections' }, gt: { 3: 'No cost for Torghundi — Herat, Kandahar — Chaman and the Pakistan network repair. The investment total is a lower bound', 1: 'No cost for the Torghundi — Herat section. The investment total is a lower bound', 0: 'Every section of the route is costed in the source note' },
+r2c: 'Gauge\nchange', r2v: '+$2.6/t', r2t: '1520 mm gauge up to the border and 1676 mm in Pakistan. Each transshipment adds cost and dwell time',
+r3c: 'Source\ndiscrepancy', r3v: '$0.94bn', r3t: 'The note shows two totals for the same option: $6.9bn and $5.957bn. They need reconciling with the authors',
+r4c: 'KTZ data\nconnected', r4v: '3 of 5 yrs', r4t: 'Transit shipments 2024 — October 2026 are loaded. Cost by direction and train paths are not yet available',
+cmpT: 'New line {km} km. {g}', cg: { 3: 'Three sections with no estimate', 1: 'One section with no estimate', 0: 'Fully costed' },
+orcName: 'Orchestrator', orcNote: 'consolidates {n} findings and decides', orcRun: ['consolidating agent findings…', 'weighing risks and data gaps…'], orcRes: '{ok} confirm, {wn} need data. Decision: {v}, {s}%',
+foot: 'Demo prototype. Figures come from the project files; assumptions are listed under Methodology in the logistics view.',
+sayT: '{route}. Verdict: {v}, {s} percent. Construction investment: {cost}. Forecast KTZ revenue is {rev} per year.',
+pf: 'Freight flow per day', pc: 'Cargo', pt: 'Tariff per tonne', cgn: ['Grain', 'Containers', 'Oil products', 'Fertiliser', 'Cement', 'Cotton', 'Ore', 'Machinery', 'Sulphur', 'Flour', 'Sugar', 'Vegetable oil', 'Chemicals', 'Coal', 'Metals', 'Timber'], wg: ['hopper', 'flat wagon', 'tank wagon', 'covered wagon', 'open wagon', 'container flat wagon'], st: 'Start', kz: 'Kazakhstan', tr: 'Transit', pkl: 'Port · Pakistan', cn: { t: 'Turkmenistan', u: 'Uzbekistan' }, pn: { k: 'Karachi', g: 'Gwadar' }, corr: 'Corridor · Trans-Afghan', af: 'Afghanistan', srcL: 'Source', sF: 'FAGAS study, 2019', sN: 'Boshtransloyiha note, 2026', sE: 'ECO corridor map', sM: 'Model assumption, not in the files', sX: 'Not found in the four files', pg: 'p.', pick: 'Click an agent to see its source', inv: 'Construction investment', popR: 'Corridor route', popC: 'What we carry', cmpRow: 'Compare all four routes', allR: 'All four routes', allS: 'Comparison', sel: 'selected', c3f: 'Transit and Kazakhstan exports: {cargo}', c4f: '{flow} × 365 days × {tariff} per tonne. The tariff is an assumption and is the same for all routes in the demo', a0f: '{flow} per day', a8f: '{rev} per year at {tariff} per tonne',
+gl: { 3: '3 sections not costed', 1: '1 section not costed', 0: 'fully costed' },
+curH: 'Current corridor', altH: 'Alternatives on the same assumptions', fCap: 'Investment with contingency', fLine: 'Single track, southbound', fTt: 'Tariff to port, per tonne', fKz: 'KTZ revenue by 2040', fIrr: 'Corridor return, IRR', altL: 'KTZ {kz} · investment {cap} · IRR {irr}', altNote: 'Cargo forecast, tariffs and the 8% rate are the same for every option. Click an option to open it.', rd: 'reading', srcs: 'Sources', sInt: 'Internal information', sMod: 'Model assumption', feed: 'Agents are reading', tally: 'Sources: {p} open · {d} project documents · {i} internal', pickH: 'Click an agent to see its sources', kPub: 'open', kDoc: 'project document', kInt: 'restricted', kMod: 'assumption', capxA: '{a} with contingency, {b} per note', capxG: '{a}; government: {g}',
+A: [
+["Freight base", "forecast and actual traffic", "{flow} a day · 35 Mt/yr by 2040"],
+["Sales markets", "Afghan, Pakistani, Iranian demand", "Afghanistan: 4.6 Mt of grain a year"],
+["Wagons and trains", "wagon type and train weight", "{wagons}"],
+["Line capacity", "single track, 14 train pairs a day", "{cap} south, demand exceeds it from 2034"],
+["Route option", "path from Beyneu to the port", "{route}"],
+["New construction", "sections with no existing line", "{km} km of new line, {gl}"],
+["Gauge interoperability", "1520 and 1676 mm gauge breaks", "$2.6 per tonne per transshipment"],
+["Capital investment", "construction cost", "{capx}"],
+["Tariff and cost", "rates by country", "{tt} per t to port; KTZ $0.026/tkm"],
+["KTZ revenue", "income from the corridor", "{rev} a year · model 2040: {kz}"],
+["Ports", "Karachi and Gwadar", "management for investment; capacity n/a"],
+["Delivery schedule", "stages and dates", "build 2027–2029, trains from 2030"],
+["Risks and data quality", "discrepancies, sanctions", "CAPEX estimates differ 2.5-fold"]
+]
+},
+zh: {
+title: '投资导航', sub: '铁路货运项目投资吸引力评估', light: '浅色', dark: '深色', eng: '物流专家视图',
+idle: '请用语音或文字提问', ph: '请询问某条线路的投资吸引力', micLab: '语音提问', go: '提问',
+micFail: '此窗口无法使用麦克风，请输入文字。',
+th: ['正在解析问题…', '正在阅读项目文件…', '正在组建智能体群：{n} 个…'],
+exLab: '跨阿富汗走廊 · 评估线路', exA: '评估跨阿富汗走廊：{route}', exCmp: '比较四条线路', exCmpQ: '比较跨阿富汗走廊的四条线路',
+rn: { tk: '经土库曼斯坦至卡拉奇港', uk: '经乌兹别克斯坦至卡拉奇港', tg: '经土库曼斯坦至瓜达尔港', ug: '经乌兹别克斯坦至瓜达尔港' },
+cost: ['60亿美元', '80亿美元', '100亿美元', '132亿美元'], diff: ['', '19.4亿美元', '39.5亿美元', '71.5亿美元'], km: '公里',
+question: '问题', swarm: '智能体群', of: '/', toResult: '查看结论',
+approve: '批准', rework: '需完善', revLab: 'KTZ 收入预测 · {route}', revVal: '3930万美元', perYear: '每年',
+revNote: '演示测算。在接入 KTZ 五年数据之前，运价和评分均为假设。',
+tabRoute: '线路', risks: '风险', cmp: '对比', say: '朗读', trace: '智能体过程', again: '新问题', dl: '下载报告', dlBusy: '正在准备文件…', dlFail: '无法下载',
+sumOk: '{n} 个智能体确认', sumWn: '{n} 个等待数据',
+c1c: '建设\n投资', c1best: '四条线路中最便宜：比第二名低 19.4 亿美元。其余为 80 亿、100 亿和 132 亿美元', c1other: '按成本排第 {rank} 位（共 4 条）：比最便宜的“土库曼斯坦 — 卡拉奇”高 {diff}',
+c2c: '需新建\n线路', c2t: '其余路段使用既有线路。西部入口：阿克萨赖斯卡亚 — 别伊涅乌',
+c3c: '货源\n每日', c3v: '3590 吨', c3t: '粮食 2600 吨、集装箱 520 吨、成品油 470 吨。过境与哈萨克斯坦出口',
+c4c: 'KTZ 收入\n每年', c4t: '3590 吨 × 365 天 × 每吨 30 美元。运价为假设，演示中各线路相同',
+r1c: '未估价\n路段', g: { 3: '3 段', 1: '1 段', 0: '0 段' }, gt: { 3: '缺少造价：托尔贡迪 — 赫拉特、坎大哈 — 查曼以及巴基斯坦路网修复。投资总额为下限', 1: '缺少托尔贡迪 — 赫拉特路段造价。投资总额为下限', 0: '原始报告已对全部路段估价' },
+r2c: '轨距\n转换', r2v: '+2.6美元/吨', r2t: '边境以北为 1520 毫米，巴基斯坦为 1676 毫米。每次换装都增加成本和停留时间',
+r3c: '资料\n差异', r3v: '9.4亿美元', r3t: '报告中同一方案出现两个总额：69 亿和 59.57 亿美元，需与作者核对',
+r4c: 'KTZ 数据\n已接入', r4v: '3 / 5 年', r4t: '已导入 2024 年至 2026 年 10 月的过境发运数据；分方向成本与运行线尚缺',
+cmpT: '新建线路 {km} 公里。{g}', cg: { 3: '三段未估价', 1: '一段未估价', 0: '估价完整' },
+orcName: '协调器', orcNote: '汇总 {n} 份结论并作出决定', orcRun: ['正在汇总智能体结论…', '正在权衡风险与数据缺口…'], orcRes: '{ok} 个确认，{wn} 个等待数据。决定：{v}，{s}%',
+foot: '演示原型。数据来自项目文件，假设列于物流专家视图的“方法”中。',
+sayT: '{route}。结论：{v}，百分之{s}。建设投资：{cost}。KTZ 收入预测为每年 {rev}。',
+pf: '每日货运量', pc: '货种', pt: '每吨运价', cgn: ['粮食', '集装箱', '成品油', '化肥', '水泥', '棉花', '矿石', '机械', '硫磺', '面粉', '糖', '植物油', '化工品', '煤炭', '金属', '木材'], wg: ['漏斗车', '平车', '罐车', '棚车', '敞车', '集装箱平车'], st: '起点', kz: '哈萨克斯坦', tr: '过境', pkl: '港口 · 巴基斯坦', cn: { t: '土库曼斯坦', u: '乌兹别克斯坦' }, pn: { k: '卡拉奇', g: '瓜达尔' }, corr: '走廊 · 跨阿富汗', af: '阿富汗', srcL: '来源', sF: 'FAGAS 研究，2019', sN: 'Boshtransloyiha 报告，2026', sE: '经合组织走廊地图', sM: '模型假设，文件中没有', sX: '四份文件中未找到', pg: '页码', pick: '点击智能体查看来源', inv: '建设投资', popR: '走廊线路', popC: '运输货种', cmpRow: '比较全部四条线路', allR: '全部四条线路', allS: '对比', sel: '已选', c3f: '过境与哈萨克斯坦出口：{cargo}', c4f: '{flow} × 365 天 × 每吨 {tariff}。运价为假设，演示中各线路相同', a0f: '每日 {flow}', a8f: '每吨 {tariff} 时每年 {rev}',
+gl: { 3: '3 段未估价', 1: '1 段未估价', 0: '估价完整' },
+curH: '当前走廊', altH: '相同假设下的备选方案', fCap: '含预备费投资', fLine: '单线南向能力', fTt: '至港口运价（每吨）', fKz: '2040 年 KTZ 收入', fIrr: '走廊内部收益率', altL: 'KTZ {kz} · 投资 {cap} · IRR {irr}', altNote: '各方案采用相同的货运预测、运价和 8% 折现率。点击方案可打开。', rd: '正在读取', srcs: '来源', sInt: '内部信息', sMod: '模型假设', feed: '智能体正在读取', tally: '来源：公开 {p} · 项目文件 {d} · 内部 {i}', pickH: '点击智能体查看其来源', kPub: '公开', kDoc: '项目文件', kInt: '内部使用', kMod: '假设', capxA: '含预备费 {a}，报告 {b}', capxG: '{a}；政府估算 {g}',
+A: [
+["货运需求", "预测与实际运量", "每日 {flow} · 2040 年 3500 万吨/年"],
+["销售市场", "阿富汗、巴基斯坦、伊朗需求", "阿富汗：每年 460 万吨粮食"],
+["车辆与列车", "车型与列车重量", "{wagons}"],
+["通过能力", "单线，每日 14 对列车", "南向 {cap}，2034 年起需求超出"],
+["线路方案", "从别伊涅乌到港口", "{route}"],
+["新建工程", "尚无线路的路段", "新建 {km} 公里，{gl}"],
+["轨距兼容", "1520 与 1676 毫米衔接", "每次换装每吨 2.6 美元"],
+["资本投资", "建设成本", "{capx}"],
+["运价与成本", "各国运价", "至港口每吨 {tt}；KTZ 0.026 美元/吨公里"],
+["KTZ 收入", "走廊收入", "每年 {rev} · 模型 2040 年：{kz}"],
+["港口", "卡拉奇与瓜达尔", "投资换取经营权；能力数据暂缺"],
+["实施进度", "阶段与工期", "2027–2029 年建设，2030 年通车"],
+["风险与数据可靠性", "差异与制裁", "投资估算相差 2.5 倍"]
+]
+},
+ar: {
+title: 'ملاح الاستثمار', sub: 'تقييم جاذبية الاستثمار في مشاريع الشحن بالسكك الحديدية', light: 'فاتح', dark: 'داكن', eng: 'عرض خبير اللوجستيات',
+idle: 'اسأل بالصوت أو بالنص', ph: 'اسأل عن جاذبية الاستثمار في أحد المسارات', micLab: 'اسأل بالصوت', go: 'اسأل',
+micFail: 'الميكروفون غير متاح في هذه النافذة. اكتب سؤالك.',
+th: ['جارٍ تحليل السؤال…', 'جارٍ قراءة وثائق المشروع…', 'جارٍ تشكيل سرب الوكلاء: {n}…'],
+exLab: 'الممر العابر لأفغانستان · تقييم مسار', exA: 'قيّم الممر العابر لأفغانستان: {route}', exCmp: 'قارن المسارات الأربعة', exCmpQ: 'قارن المسارات الأربعة للممر العابر لأفغانستان',
+rn: { tk: 'عبر تركمانستان إلى ميناء كراتشي', uk: 'عبر أوزبكستان إلى ميناء كراتشي', tg: 'عبر تركمانستان إلى ميناء جوادر', ug: 'عبر أوزبكستان إلى ميناء جوادر' },
+cost: ['6.0 مليار $', '8.0 مليار $', '10.0 مليار $', '13.2 مليار $'], diff: ['', '1.94 مليار $', '3.95 مليار $', '7.15 مليار $'], km: 'كم',
+question: 'السؤال', swarm: 'سرب الوكلاء', of: 'من', toResult: 'إلى النتيجة',
+approve: 'موافقة', rework: 'يحتاج استكمالاً', revLab: 'توقع إيرادات KTZ · {route}', revVal: '39.3 مليون $', perYear: 'سنوياً',
+revNote: 'حساب تجريبي. التعرفة والتقييم افتراضان إلى حين ربط بيانات KTZ لخمس سنوات.',
+tabRoute: 'المسار', risks: 'المخاطر', cmp: 'المقارنة', say: 'قراءة صوتية', trace: 'مسار الوكلاء', again: 'سؤال جديد', dl: 'تنزيل التقرير', dlBusy: 'جارٍ تجهيز الملف…', dlFail: 'التنزيل غير متاح',
+sumOk: '{n} وكلاء يؤكدون', sumWn: '{n} بانتظار البيانات',
+c1c: 'استثمارات\nالبناء', c1best: 'الأرخص بين المسارات الأربعة: أقل من التالي بـ 1.94 مليار $. البقية 8.0 و10.0 و13.2 مليار $', c1other: 'المرتبة {rank} من 4 حسب التكلفة: أعلى بـ {diff} من أرخص مسار، تركمانستان — كراتشي',
+c2c: 'خط جديد\nللبناء', c2t: 'بقية المسار على خطوط قائمة. الدخول من الغرب: أكساريسكايا — بينيو',
+c3c: 'قاعدة الشحن\nيومياً', c3v: '3,590 طن', c3t: 'حبوب 2,600 طن، حاويات 520 طن، منتجات نفطية 470 طن. عبور وصادرات كازاخستان',
+c4c: 'إيرادات KTZ\nسنوياً', c4t: '3,590 طن × 365 يوماً × 30 $ للطن. التعرفة افتراض وهي واحدة لكل المسارات في العرض',
+r1c: 'مقاطع\nبلا تقدير', g: { 3: '3 مقاطع', 1: 'مقطع واحد', 0: '0 مقاطع' }, gt: { 3: 'لا توجد تكلفة لـ: تورغوندي — هرات، قندهار — تشامان وإصلاح شبكة باكستان. إجمالي الاستثمار حد أدنى', 1: 'لا توجد تكلفة لمقطع تورغوندي — هرات. إجمالي الاستثمار حد أدنى', 0: 'جميع مقاطع المسار مقدّرة في المذكرة الأصلية' },
+r2c: 'تغيير\nعرض السكة', r2v: '+2.6 $/طن', r2t: 'عرض 1520 مم حتى الحدود و1676 مم في باكستان. كل إعادة شحن تضيف تكلفة وزمن توقف',
+r3c: 'تباين\nفي المصدر', r3v: '0.94 مليار $', r3t: 'في المذكرة مبلغان للخيار نفسه: 6.9 و5.957 مليار $. تلزم المطابقة مع المؤلفين',
+r4c: 'بيانات KTZ\nالمربوطة', r4v: '3 من 5', r4t: 'حُمّلت شحنات العبور من 2024 حتى أكتوبر 2026؛ التكلفة حسب الاتجاه ومسارات الجدول غير متاحة بعد',
+cmpT: 'خط جديد {km} كم. {g}', cg: { 3: 'ثلاثة مقاطع بلا تقدير', 1: 'مقطع واحد بلا تقدير', 0: 'التقدير كامل' },
+orcName: 'المنسّق', orcNote: 'يجمع {n} استنتاجاً ويتخذ القرار', orcRun: ['يجمع استنتاجات الوكلاء…', 'يوازن المخاطر وفجوات البيانات…'], orcRes: '{ok} يؤكدون، {wn} بانتظار البيانات. القرار: {v}، {s}%',
+foot: 'نموذج تجريبي. الأرقام من ملفات المشروع، والافتراضات مذكورة في «المنهجية» في عرض خبير اللوجستيات.',
+sayT: '{route}. الحكم: {v}، {s} بالمئة. استثمارات البناء: {cost}. توقع إيرادات KTZ {rev} سنوياً.',
+pf: 'تدفق الشحن يومياً', pc: 'البضائع', pt: 'التعرفة للطن', cgn: ['حبوب', 'حاويات', 'منتجات نفطية', 'أسمدة', 'إسمنت', 'قطن', 'خامات', 'معدات', 'كبريت', 'دقيق', 'سكر', 'زيت نباتي', 'كيماويات', 'فحم', 'معادن', 'أخشاب'], wg: ['عربة هوبر', 'عربة مسطحة', 'عربة صهريج', 'عربة مغطاة', 'عربة مكشوفة', 'عربة حاويات مسطحة'], st: 'البداية', kz: 'كازاخستان', tr: 'عبور', pkl: 'ميناء · باكستان', cn: { t: 'تركمانستان', u: 'أوزبكستان' }, pn: { k: 'كراتشي', g: 'جوادر' }, corr: 'الممر · العابر لأفغانستان', af: 'أفغانستان', srcL: 'المصدر', sF: 'دراسة FAGAS، 2019', sN: 'مذكرة Boshtransloyiha، 2026', sE: 'خريطة ممرات منظمة التعاون الاقتصادي', sM: 'افتراض النموذج، غير موجود في الملفات', sX: 'غير موجود في الملفات الأربعة', pg: 'ص', pick: 'انقر على وكيل لرؤية مصدره', inv: 'استثمارات البناء', popR: 'مسار الممر', popC: 'ماذا ننقل', cmpRow: 'قارن المسارات الأربعة كلها', allR: 'المسارات الأربعة', allS: 'مقارنة', sel: 'مختارة', c3f: 'عبور وصادرات كازاخستان: {cargo}', c4f: '{flow} × 365 يوماً × {tariff} للطن. التعرفة افتراض وهي واحدة لكل المسارات في العرض', a0f: '{flow} يومياً', a8f: '{rev} سنوياً عند {tariff} للطن',
+gl: { 3: '3 مقاطع بلا تقدير', 1: 'مقطع بلا تقدير', 0: 'التقدير كامل' },
+curH: 'الممر الحالي', altH: 'البدائل بالافتراضات نفسها', fCap: 'الاستثمار مع الاحتياطي', fLine: 'خط مفرد، جنوباً', fTt: 'التعرفة حتى الميناء، للطن', fKz: 'إيرادات KTZ بحلول 2040', fIrr: 'عائد الممر، IRR', altL: 'KTZ {kz} · الاستثمار {cap} · IRR {irr}', altNote: 'توقعات الشحن والتعرفات ومعدل 8% واحدة لكل الخيارات. انقر على خيار لفتحه.', rd: 'أقرأ', srcs: 'المصادر', sInt: 'معلومات داخلية', sMod: 'افتراض النموذج', feed: 'الوكلاء يقرؤون الآن', tally: 'المصادر: {p} مفتوحة · {d} وثائق المشروع · {i} داخلية', pickH: 'انقر على وكيل لرؤية مصادره', kPub: 'مفتوح', kDoc: 'وثيقة المشروع', kInt: 'للاستخدام الداخلي', kMod: 'افتراض', capxA: '{a} مع الاحتياطي، {b} حسب المذكرة', capxG: '{a}؛ الحكومة: {g}',
+A: [
+["قاعدة الشحن", "التوقعات والنقل الفعلي", "{flow} يومياً · 35 مليون طن سنوياً بحلول 2040"],
+["أسواق البيع", "الطلب في أفغانستان وباكستان وإيران", "أفغانستان: 4.6 مليون طن حبوب سنوياً"],
+["العربات والقطارات", "نوع العربة ووزن القطار", "{wagons}"],
+["الطاقة الاستيعابية", "خط مفرد، 14 زوجاً يومياً", "{cap} جنوباً، والطلب أعلى منذ 2034"],
+["خيار المسار", "الطريق من بينيو إلى الميناء", "{route}"],
+["البناء الجديد", "مقاطع بلا خط قائم", "{km} كم خط جديد، {gl}"],
+["توافق عرض السكة", "نقاط التقاء 1520 و1676 مم", "2.6 $ للطن عن كل إعادة شحن"],
+["الاستثمار الرأسمالي", "تكلفة البناء", "{capx}"],
+["التعرفة والتكلفة", "الأسعار حسب البلد", "{tt} للطن حتى الميناء؛ KTZ ‏0.026 $/طن كم"],
+["إيرادات KTZ", "دخل الممر", "{rev} سنوياً · النموذج 2040: {kz}"],
+["الموانئ", "كراتشي وجوادر", "إدارة مقابل الاستثمار؛ الطاقة غير متاحة"],
+["جدول التنفيذ", "المراحل والمواعيد", "البناء 2027–2029، والتشغيل من 2030"],
+["المخاطر وموثوقية البيانات", "تباينات وعقوبات", "تقديرات الاستثمار تختلف 2.5 مرة"]
+]
+}
+};
+this.plan();
+}
+componentDidMount() {
+var self = this;
+try { var sv = JSON.parse(window.localStorage.getItem('ktz-nav') || 'null'); if (sv) { var p = {}; if (this.L[sv.lang]) p.lang = sv.lang; if (sv.theme === 'light' || sv.theme === 'dark') p.theme = sv.theme; if (this.RT[sv.route]) { p.route = sv.route; p.sel = sv.route; } if (sv.flow >= 1000 && sv.flow <= 10000) p.flow = Number(sv.flow); if (sv.tariff >= 15 && sv.tariff <= 60) p.tariff = Number(sv.tariff); if (sv.cg && sv.cg.length === 8) { var cx = sv.cg.map(Boolean).concat(sv.cgx && sv.cgx.length === 8 ? sv.cgx.map(Boolean) : [false, false, false, false, false, false, false, false]); if (cx.indexOf(true) >= 0) p.cg = cx; } this.setState(p); } } catch (e) {}
+this.navOk = true;
+var loop = function (now) { self.raf = requestAnimationFrame(loop); try { self.draw(now); } catch (e) {} };
+this.raf = requestAnimationFrame(loop);
+}
+componentDidUpdate() {
+if (!this.navOk) return;
+try { var s = this.state, prev = JSON.parse(window.localStorage.getItem('ktz-nav') || '{}') || {}; window.localStorage.setItem('ktz-nav', JSON.stringify(Object.assign(prev, { lang: s.lang, theme: this.theme(), route: s.route, flow: s.flow, tariff: s.tariff, cg: s.cg.slice(0, 8), cgx: s.cg.slice(8) }))); } catch (e) {}
+}
+componentWillUnmount() {
+cancelAnimationFrame(this.raf); this.clear();
+try { window.speechSynthesis.cancel(); } catch (e) {}
+}
+clear() { this.timers.forEach(clearTimeout); this.timers = []; clearInterval(this.iv); }
+theme() { return this.state.theme || (this.props.dark === false ? 'light' : 'dark'); }
+fmt(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
+set() { return this.SETS[this.state.mode] || this.SETS.route; }
+warn(i) { return i === 5 ? this.RT[this.state.route].gaps > 0 : !!this.WARN[i]; }
+counts() { var self = this, w = 0, s = this.set(); s.forEach(function (i) { if (self.warn(i)) w++; }); return { n: s.length, wn: w, ok: s.length - w }; }
+vars() {
+var T = this.L[this.state.lang], r = this.state.route, ri = this.RID.indexOf(r), R = this.RT[r], c = this.counts();
+var E = this.econ();
+var lg = this.state.lang, dc = function (v, d) { var x = v.toFixed(d); return lg === 'ru' ? x.replace('.', ',') : x; };
+var bn = function (v) { return lg === 'ru' ? dc(v, 2) + ' млрд $' : (lg === 'en' ? '$' + dc(v, 2) + 'bn' : (lg === 'zh' ? dc(v, 2) + ' 亿美元'.replace(' 亿', '0 亿') : dc(v, 2) + ' مليار $')); };
+if (lg === 'zh') bn = function (v) { return Math.round(v * 10) + ' 亿美元'; };
+var mt = function (v) { return lg === 'ru' ? dc(v, 1) + ' млн т/год' : (lg === 'en' ? dc(v, 1) + ' Mt/yr' : (lg === 'zh' ? Math.round(v * 100) + ' 万吨/年' : dc(v, 1) + ' مليون طن سنوياً')); };
+var mu = function (v) { return lg === 'ru' ? v + ' млн $' : (lg === 'en' ? '$' + v + 'M' : (lg === 'zh' ? Math.round(v * 100) + ' 万美元' : v + ' مليون $')); };
+var us = function (v) { return lg === 'en' ? '$' + v : (lg === 'zh' ? v + ' 美元' : v + ' $'); };
+var nb = function (v) { return lg === 'zh' ? bn(v) : dc(v, 2); };
+var capx = R.capG ? this.fmt(T.capxG, { a: bn(R.capA), g: nb(R.capG) }) : this.fmt(T.capxA, { a: bn(R.capA), b: nb(R.capB) });
+return { flow: E.flow, rev: E.rev, tariff: E.tariff, cargo: E.cargo, wagons: E.wagons, count: E.count, route: T.rn[r], cost: T.cost[ri], diff: T.diff[ri], rank: ri + 1, km: R.km, gl: T.gl[R.gaps], g: T.cg[R.gaps], v: R.score >= 75 ? T.approve : T.rework, s: R.score, n: c.n, ok: c.ok, wn: c.wn, capx: capx, cap: mt(R.cap), kz: mu(R.kz), tt: us(R.tt) };
+}
+econ() {
+var s = this.state, lg = s.lang, T = this.L[lg], names = [], wg = [], self = this;
+s.cg.forEach(function (on, i) { if (!on) return; names.push(T.cgn[i]); var w = T.wg[self.KIND[i]]; if (wg.indexOf(w) < 0) wg.push(w); });
+var flow = s.flow, M = flow * 365 * s.tariff / 1e6, sep = lg === 'zh' ? '、' : (lg === 'ar' ? '، ' : ', ');
+var grp = function (n, sep) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep); };
+var o = { cargo: names.join(sep).toLowerCase(), wagons: wg.join(sep), count: names.length };
+if (lg === 'ru') { o.flow = grp(flow, ' ') + ' т'; o.rev = M.toFixed(1).replace('.', ',') + ' млн $'; o.tariff = s.tariff + ' $'; }
+else if (lg === 'en') { o.flow = grp(flow, ',') + ' t'; o.rev = '$' + M.toFixed(1) + 'M'; o.tariff = '$' + s.tariff; }
+else if (lg === 'zh') { o.flow = flow + ' 吨'; o.rev = Math.round(M * 100) + '万美元'; o.tariff = s.tariff + ' 美元'; }
+else { o.flow = grp(flow, ',') + ' طن'; o.rev = M.toFixed(1) + ' مليون $'; o.tariff = s.tariff + ' $'; }
+return o;
+}
+facts(id) {
+var lg = this.state.lang, R = this.RT[id], dc = function (v, d) { var x = v.toFixed(d); return lg === 'ru' ? x.replace('.', ',') : x; };
+var bn = lg === 'ru' ? dc(R.capA, 2) + ' млрд $' : (lg === 'en' ? '$' + dc(R.capA, 2) + 'bn' : (lg === 'zh' ? dc(R.capA * 10, 1) + ' 亿美元' : dc(R.capA, 2) + ' مليار $'));
+var mt = lg === 'ru' ? dc(R.cap, 1) + ' млн т/год' : (lg === 'en' ? dc(R.cap, 1) + ' Mt/yr' : (lg === 'zh' ? Math.round(R.cap * 100) + ' 万吨/年' : dc(R.cap, 1) + ' مليون طن/سنة'));
+var mu = lg === 'ru' ? R.kz + ' млн $' : (lg === 'en' ? '$' + R.kz + 'M' : (lg === 'zh' ? dc(R.kz / 100, 2) + ' 亿美元' : R.kz + ' مليون $'));
+var us = lg === 'en' ? '$' + R.tt : (lg === 'zh' ? R.tt + ' 美元' : R.tt + ' $');
+return { cap: bn, line: mt, kz: mu, tt: us, irr: dc(R.irr, 1) + (lg === 'ru' ? ' %' : '%') };
+}
+sName(id) {
+var lg = this.state.lang, T = this.L[lg], x = this.SRCS[id];
+if (!x) return '';
+if (x.k === 'int') return T.sInt;
+if (x.k === 'mod') return T.sMod;
+return lg === 'ru' ? x.ru : x.en;
+}
+src(ai) {
+var self = this, T = this.L[this.state.lang], ids = this.AS[ai] || [], out = [], nInt = 0, nMod = 0;
+ids.forEach(function (id) { var k = self.SRCS[id].k; if (k === 'int') nInt++; else if (k === 'mod') nMod++; else out.push(self.sName(id)); });
+if (nInt) out.push(T.sInt + (nInt > 1 ? ' (' + nInt + ')' : ''));
+if (nMod) out.push(T.sMod);
+return out.join(' · ');
+}
+srcItems(ai) {
+var self = this, T = this.L[this.state.lang], seen = {}, items = [];
+(this.AS[ai] || []).forEach(function (id) {
+var x = self.SRCS[id], k = x.k, key = k === 'int' ? '_int' : (k === 'mod' ? '_mod' : id);
+if (seen[key]) return; seen[key] = true;
+items.push({ name: self.sName(id), kind: k === 'pub' ? T.kPub : (k === 'doc' ? T.kDoc : (k === 'int' ? T.kInt : T.kMod)), cls: 'k-' + k, url: k === 'pub' ? x.u : '', hasUrl: k === 'pub' && !!x.u });
+});
+return items;
+}
+tally() {
+var self = this, seen = {}, c = { p: 0, d: 0, i: 0, m: 0 };
+this.set().forEach(function (ai) { (self.AS[ai] || []).forEach(function (id) { if (seen[id]) return; seen[id] = true; var k = self.SRCS[id].k; if (k === 'int') c.i++; else if (k === 'mod') c.m++; else if (k === 'doc') c.d++; else c.p++; }); });
+return c;
+}
+plan(n) {
+var sp = Number(this.props.speed) || 1, last = 0, cnt = n || 13;
+this.AG = [];
+for (var i = 0; i < cnt; i++) { var del = 0.4 * i / sp, dur = (4 + ((i * 37) % 10) * 0.45) / sp; last = Math.max(last, del + dur); this.AG.push({ del: del, dur: dur }); }
+this.ORC = { del: last + 0.5, dur: 3.4 / sp };
+}
+ask(text, force) {
+var st = this.state, T = this.L[st.lang], self = this, q, mode, r;
+if (st.phase === 'think') return;
+if ((force || st.custom) && (text || '').trim()) {
+q = text.trim();
+mode = /сравн|compar|比较|对比|قارن/i.test(q) ? 'cmp' : (/риск|risk|风险|مخاطر/i.test(q) ? 'risk' : 'route');
+r = (/узбек|uzbek|乌兹别克|أوزبك/i.test(q) ? 'u' : 't') + (/гвадар|gwadar|瓜达尔|جوادر|غوادر/i.test(q) ? 'g' : 'k');
+} else if (st.sel === 'cmp') { q = T.exCmpQ; mode = 'cmp'; r = 'tk'; }
+else { r = st.route; q = this.fmt(T.exA, { route: T.rn[r] }); mode = 'route'; }
+this.clear();
+this.plan(this.SETS[mode].length);
+var sp = Number(this.props.speed) || 1;
+this.setState({ phase: 'think', pop: null, fin: false, pick: null, asked: q, q: q, done: {}, orc: false, review: false, mode: mode, route: r, tab: mode === 'risk' ? 'risk' : (mode === 'cmp' ? 'cmp' : 'why'), micErr: false, think: 0 });
+this.timers.push(setTimeout(function () { self.setState({ think: 1 }); }, 1500 / sp));
+this.timers.push(setTimeout(function () { self.setState({ think: 2 }); }, 3100 / sp));
+this.timers.push(setTimeout(function () { self.swarm(); }, 4700 / sp));
+}
+swarm() {
+var self = this;
+this.t0 = performance.now();
+this.setState({ phase: 'swarm', tick: 0, orc: false, review: false });
+clearInterval(this.iv);
+this.iv = setInterval(function () { self.setState(function (s) { return { tick: s.tick + 1 }; }); }, 400);
+this.AG.forEach(function (a, i) {
+self.timers.push(setTimeout(function () {
+self.setState(function (s) { var d = Object.assign({}, s.done); d[i] = true; return { done: d }; });
+}, (a.del + a.dur) * 1000));
+});
+var oe = (this.ORC.del + this.ORC.dur) * 1000;
+this.timers.push(setTimeout(function () { clearInterval(self.iv); self.setState({ orc: true, fin: true }); }, oe));
+}
+say() {
+var lg = this.state.lang, T = this.L[lg];
+try { var u = new SpeechSynthesisUtterance(this.fmt(T.sayT, this.vars())); u.lang = this.SP[lg]; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); } catch (e) {}
+}
+listen() {
+var self = this;
+try {
+var R = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!R) { this.setState({ micErr: true }); return; }
+var r = new R(); r.lang = this.SP[this.state.lang];
+r.onresult = function (e) { var q = e.results[0][0].transcript; self.setState({ mic: false, custom: true, q: q }); self.ask(q, true); };
+r.onerror = function () { self.setState({ mic: false, micErr: true }); };
+r.onend = function () { self.setState({ mic: false }); };
+r.start(); this.setState({ mic: true, micErr: false });
+} catch (e) { this.setState({ mic: false, micErr: true }); }
+}
+download() {
+var REP = { tk: { ru: '869064558ecf0ac13b46097e1c19d7d1', en: '48622bc2e032cc36722392615132b445' }, uk: { ru: '8d6d29bf6f62ee02446a06bea3aa58dc', en: '4723e9288b321d1baed45d45dd77a111' }, tg: { ru: '26c3733d6f45cfba26be3182e6e24343', en: '19d541f5a49d5e29d09acce74eab50f5' }, ug: { ru: '20e4316980888a512e199902be6be73c', en: '4cdc224e333027f4d8f27ce3c8dfc4c9' } };
+var rr = REP[this.state.route] || REP.tk, self = this, url = '/_blob/' + (this.state.lang === 'ru' ? rr.ru : rr.en);
+if (this.state.dl === 'busy') return;
+this.setState({ dl: 'busy' });
+fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+var bin = atob(j.pdf), n = bin.length, u8 = new Uint8Array(n);
+for (var i = 0; i < n; i++) u8[i] = bin.charCodeAt(i);
+var cl = window.claude;
+var cap = cl && cl.use ? Promise.race([cl.use('downloads'), new Promise(function (res) { setTimeout(function () { res(null); }, 2500); })]) : Promise.resolve(null);
+return cap.then(function (d) {
+if (d) return d.save({ filename: j.filename, data: u8 });
+var a = document.createElement('a');
+a.href = URL.createObjectURL(new Blob([u8], { type: 'application/pdf' })); a.download = j.filename;
+document.body.appendChild(a); a.click(); a.remove();
+});
+}).then(function () { self.setState({ dl: '' }); }).catch(function (e) { self.setState({ dl: e && e.code === 'declined' ? '' : 'fail' }); });
+}
+init(n) {
+var x = new Float32Array(n), y = new Float32Array(n), z = new Float32Array(n), p = new Float32Array(n);
+var ga = Math.PI * (3 - Math.sqrt(5));
+for (var i = 0; i < n; i++) {
+var yy = 1 - (i / (n - 1)) * 2, rr = Math.sqrt(1 - yy * yy), th = ga * i;
+x[i] = Math.cos(th) * rr; y[i] = yy; z[i] = Math.sin(th) * rr;
+p[i] = (Math.sin(i * 12.9898) * 43758.5453) % 1; if (p[i] < 0) p[i] += 1;
+}
+this.P = { n: n, x: x, y: y, z: z, p: p };
+}
+draw(now) {
+var cv = this.cv || document.querySelector('canvas.orbcv');
+if (!cv) return;
+var dpr = Math.min(2, window.devicePixelRatio || 1);
+if (cv.width !== 1600 * dpr) { cv.width = 1600 * dpr; cv.height = 900 * dpr; }
+var n = Math.round(this.props.points || 7000);
+if (!this.P || this.P.n !== n) this.init(n);
+var ctx = cv.getContext('2d'), P = this.P, ph = this.state.phase, dark = this.theme() === 'dark', t = now / 1000;
+var tx = 800, ty = 304, tR = 204;
+if (ph === 'swarm') { tx = 290; ty = 444; tR = 150; }
+if (ph === 'result') { tx = 800; ty = 286; tR = 165; }
+if (ph !== this.pph) { if (ph === 'result') { this.cx = tx; this.cy = ty; this.R = tR * 0.88; } this.pph = ph; }
+var oa = ph === 'result' ? Math.min(1, (now - this.tRes) / 1100) : 1;
+this.cx += (tx - this.cx) * 0.032; this.cy += (ty - this.cy) * 0.032; this.R += (tR - this.R) * 0.032;
+var cx = this.cx, cy = this.cy, R = this.R;
+var review = this.state.review, busy = ph === 'think' || (ph === 'swarm' && !review && !this.state.fin);
+this.gl += ((busy ? 1 : 0) - this.gl) * 0.02;
+this.hole += ((ph === 'result' ? 1 : 0) - this.hole) * 0.04;
+this.sv = (this.sv || 0.0035) + ((ph === 'think' ? 0.0065 : busy ? 0.005 : 0.0035) - (this.sv || 0.0035)) * 0.03;
+this.spin = (this.spin || 0) + this.sv;
+var cr = Math.cos(this.spin), sr = Math.sin(this.spin), ct = Math.cos(0.38), st = Math.sin(0.38);
+var gl = this.gl, pulse = Math.pow(Math.sin(t * 1.7), 2);
+var breath = 0.014 * Math.sin(t * 1.2) + gl * (ph === 'think' ? 0.07 : 0.035) * pulse;
+var amp = 0.03 + 0.012 * gl, gcut = 1 + gl * 5;
+var stride = R >= 120 ? 1 : Math.max(1, Math.ceil((120 / R) * (120 / R) / 2.2)), sf = Math.min(1, 0.5 + R / 370);
+var pal = dark ? ['#2F7FE6', '#4C9BFF', '#55B4FF', '#3CCBF4', '#7FE0FF', '#3CCBF4', '#55B4FF', '#4C9BFF'] : ['#0057A6', '#0A6BBE', '#147FD0', '#1A93DC', '#00A3E0', '#1A93DC', '#147FD0', '#0A6BBE'];
+var gold = dark ? '#FFC72C' : '#D98300', acc = dark ? '#4C9BFF' : '#0057A6', cyan = dark ? '#3CCBF4' : '#00A3E0';
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ctx.clearRect(0, 0, 1600, 900);
+ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+var i, j, hole = this.hole;
+var gw = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 2.3);
+gw.addColorStop(0, dark ? 'rgba(60,203,244,.20)' : 'rgba(0,163,224,.16)'); gw.addColorStop(0.5, dark ? 'rgba(76,155,255,.07)' : 'rgba(0,87,166,.05)'); gw.addColorStop(1, 'rgba(0,0,0,0)');
+ctx.globalAlpha = 1; ctx.fillStyle = gw; ctx.beginPath(); ctx.arc(cx, cy, R * 2.3, 0, 6.283); ctx.fill();
+for (i = 0; i < P.n; i += stride) {
+var x1 = P.x[i] * cr + P.z[i] * sr, z1 = -P.x[i] * sr + P.z[i] * cr;
+var y1 = P.y[i] * ct - z1 * st, z2 = P.y[i] * st + z1 * ct;
+var w = 1 + breath + amp * Math.sin(t * (1.4 + P.p[i] * 2.2) + P.p[i] * 6.283);
+var d = (z2 + 1) / 2, k = R * w * (0.86 + 0.14 * z2);
+var sx = cx + x1 * k, sy = cy + y1 * k, sz = (0.6 + 1.5 * d) * sf;
+var ci = Math.floor((((y1 + 1) / 2 + t * 0.12 + P.p[i] * 0.25) % 1) * 8) % 8;
+var gb = (i * 7919) % 23, isG = gb < gcut;
+var al = (dark ? 0.2 : 0.16) + 0.74 * d * d;
+if (isG && gl > 0.05) {
+var on = Math.sin(t * 5.2 + P.p[i] * 40) > 0.1;
+al = on ? Math.min(1, al + 0.45 * gl) : al * (1 - 0.8 * gl);
+if (on) sz *= 1 + 0.6 * gl;
+}
+if (hole > 0.02) { var rad = Math.sqrt(x1 * x1 + y1 * y1), hf = Math.max(0, Math.min(1, (rad - 0.74) / 0.16)); al *= 1 - hole * (1 - hf); if (al < 0.02) continue; }
+ctx.globalAlpha = al * oa;
+ctx.fillStyle = isG ? gold : pal[ci];
+if (sz < 1.5) { ctx.fillRect(sx, sy, sz, sz); } else { ctx.beginPath(); ctx.arc(sx, sy, sz * 0.62, 0, 6.283); ctx.fill(); }
+}
+var S = this.set();
+if (ph === 'swarm') {
+var el = (now - this.t0) / 1000, x0 = 560, top = 140 + (13 - S.length) * 21;
+var back = !review && el > this.ORC.del && el < this.ORC.del + this.ORC.dur;
+for (i = 0; i < this.AG.length && i < S.length; i++) {
+var a = this.AG[i]; if (!review && el < a.del) continue;
+var wn = this.warn(S[i]);
+var yy = top + 42 * i + 21, c1x = cx + (x0 - cx) * 0.6, c2x = cx + (x0 - cx) * 0.4;
+ctx.globalAlpha = 0.16; ctx.strokeStyle = wn ? gold : acc; ctx.lineWidth = 1;
+ctx.beginPath(); ctx.moveTo(cx, cy); ctx.bezierCurveTo(c1x, cy, c2x, yy, x0, yy); ctx.stroke();
+if (review || (el > a.del + a.dur && !back)) continue;
+ctx.fillStyle = wn ? gold : cyan;
+for (j = 0; j < 22; j++) {
+var u = (t * 0.32 + j / 22 + i * 0.137) % 1; if (back) u = 1 - u; var v = 1 - u;
+var bx = v * v * v * cx + 3 * v * v * u * c1x + 3 * v * u * u * c2x + u * u * u * x0;
+var by = v * v * v * cy + 3 * v * v * u * cy + 3 * v * u * u * yy + u * u * u * yy;
+ctx.globalAlpha = 0.85 * Math.sin(Math.PI * u);
+ctx.beginPath(); ctx.arc(bx, by, 1.5, 0, 6.283); ctx.fill();
+}
+}
+if (review || el > this.ORC.del) {
+ctx.globalAlpha = 0.3; ctx.strokeStyle = acc; ctx.lineWidth = 1.2;
+ctx.beginPath(); ctx.moveTo(cx, cy); ctx.bezierCurveTo(cx + 150, cy, cx + 120, 734, 546, 734); ctx.stroke();
+}
+}
+ctx.globalCompositeOperation = 'source-over';
+if (ph === 'result') {
+var score = this.RT[this.state.route].score / 100;
+var pr = Math.min(1, (now - this.tRes) / 2200); pr = 1 - Math.pow(1 - pr, 3);
+ctx.lineWidth = 3; ctx.lineCap = 'round';
+ctx.globalAlpha = 0.18; ctx.strokeStyle = acc; ctx.beginPath(); ctx.arc(cx, cy, R + 24, 0, 6.283); ctx.stroke();
+ctx.globalAlpha = 1; ctx.strokeStyle = acc; ctx.beginPath(); ctx.arc(cx, cy, R + 24, -Math.PI / 2, -Math.PI / 2 + 6.283 * score * pr); ctx.stroke();
+var ns = S.length, seg = 6.283 / ns;
+ctx.lineWidth = 4;
+for (i = 0; i < ns; i++) {
+if (pr * ns < i + 0.5) break;
+ctx.strokeStyle = this.warn(S[i]) ? gold : cyan; ctx.globalAlpha = 0.9;
+ctx.beginPath(); ctx.arc(cx, cy, R + 38, -Math.PI / 2 + i * seg + 0.05, -Math.PI / 2 + (i + 1) * seg - 0.05); ctx.stroke();
+}
+}
+ctx.globalAlpha = 1;
+}
+renderVals() {
+var self = this, s = this.state, th = this.theme(), lg = s.lang, T = this.L[lg], ph = s.phase;
+var S = this.set(), V = this.vars(), R = this.RT[s.route], rv = s.review;
+T = Object.assign({}, T, { revVal: V.rev, c3v: V.flow, c3t: this.fmt(T.c3f, V), c4t: this.fmt(T.c4f, V) });
+var AX = {};
+var qAuto = s.sel === 'cmp' ? T.exCmpQ : this.fmt(T.exA, { route: T.rn[s.route] });
+var stops = function (id) { return { tm: id[0] === 't', uz: id[0] === 'u', viaN: T.cn[id[0]], portN: T.pn[id[1]] }; };
+var cur = stops(s.route);
+var doneN = Object.keys(s.done).length, allN = S.length;
+var oel = (performance.now() - this.t0) / 1000, of_ = (oel - this.ORC.del) / this.ORC.dur, olive = !s.orc && !rv && of_ > 0;
+var setL = function (l) { return function () { self.setState({ lang: l }); }; };
+var ex = this.RID.map(function (id) { var q = self.fmt(T.exA, { route: T.rn[id] }); return { text: T.rn[id], tm: id[0] === 't', uz: id[0] === 'u', pk: true, run: function () { self.ask(q, id); } }; });
+ex.push({ text: T.exCmp, tm: false, uz: false, pk: false, run: function () { self.ask(T.exCmpQ, 'tk'); } });
+return {
+theme: th, dirCls: lg === 'ar' ? 'rtl' : '', t: T, cvRef: this.cvRef,
+lightCls: th === 'light' ? 'on' : '', darkCls: th === 'dark' ? 'on' : '',
+ruCls: lg === 'ru' ? 'on' : '', enCls: lg === 'en' ? 'on' : '', zhCls: lg === 'zh' ? 'on' : '', arCls: lg === 'ar' ? 'on' : '',
+setLight: function () { self.setState({ theme: 'light' }); },
+setDark: function () { self.setState({ theme: 'dark' }); },
+setRu: setL('ru'), setEn: setL('en'), setZh: setL('zh'), setAr: setL('ar'),
+isAsk: ph === 'idle' || ph === 'think', isSwarm: ph === 'swarm', isResult: ph === 'result',
+caption: ph === 'think' ? this.fmt(T.th[s.think], V) : T.idle,
+q: s.custom ? s.q : qAuto, asked: s.asked, micMsg: s.micErr ? T.micFail : '', micCls: s.mic ? 'live' : '',
+onQ: function (e) { self.setState({ q: e.target.value, custom: true }); },
+onKey: function (e) { if (e.key === 'Enter') self.ask(self.state.q); },
+popR: s.pop === 'route', popC: s.pop === 'cargo', popAny: !!s.pop, rOpen: s.pop === 'route' ? 'open' : '', cOpen: s.pop === 'cargo' ? 'open' : '',
+togRoute: function () { self.setState({ pop: self.state.pop === 'route' ? null : 'route' }); },
+togCargo: function () { self.setState({ pop: self.state.pop === 'cargo' ? null : 'cargo' }); },
+closePop: function () { self.setState({ pop: null }); },
+selCmp: s.sel === 'cmp', selOne: s.sel !== 'cmp', cur: cur, cgCount: V.count + ' ' + T.of + ' 16',
+cmpRowCls: s.sel === 'cmp' ? 'on' : '', pickCmp: function () { self.setState({ sel: 'cmp', custom: false, pop: null }); },
+routesList: this.RID.map(function (id, i) { var o = stops(id); o.cost = T.cost[i]; o.cls = s.sel === id ? 'on' : ''; o.pick = function () { self.setState({ route: id, sel: id, custom: false, pop: null }); }; return o; }),
+send: function () { self.ask(self.state.q); },
+mic: function () { self.listen(); },
+examples: ex,
+flow: s.flow, tariff: s.tariff, flowTxt: V.flow, tariffTxt: V.tariff,
+onFlow: function (e) { self.setState({ flow: Number(e.target.value) }); },
+onTariff: function (e) { self.setState({ tariff: Number(e.target.value) }); },
+cargo: s.cg.map(function (on, i) { var o = { name: T.cgn[i], cls: on ? 'on' : '', on: on, tog: function () { var c = self.state.cg.slice(); c[i] = !c[i]; if (c.indexOf(true) >= 0) self.setState({ cg: c }); } }; for (var k = 0; k < 16; k++) o['i' + k] = i === k; return o; }),
+cargoDock: s.cg.map(function (on, i) { var o = { cls: on ? 'on' : '' }; for (var k = 0; k < 16; k++) o['i' + k] = i === k; return on ? o : null; }).filter(Boolean).slice(0, 6), cgMore: V.count > 6, cgMoreTxt: '+' + (V.count - 6),
+rowTop: 140 + (13 - S.length) * 21,
+agents: S.map(function (ai, i) { var o = (function () {
+var a = self.AG[i] || { del: 0, dur: 1 }, c = T.A[ai], wn = self.warn(ai), res = self.fmt(AX[ai] || c[2], V), no = (i < 9 ? '0' : '') + (i + 1);
+if (rv) return { no: no, name: c[0], note: c[1], res: res, cls: (wn ? 'warn' : 'ok') + ' fin', dur: '0s', del: '0s' };
+var el = (performance.now() - self.t0) / 1000, f = (el - a.del) / a.dur, live = !s.done[i] && f > 0;
+var ids = self.AS[ai] || [], rd = ids.length ? T.rd + ': ' + self.sName(ids[Math.min(ids.length - 1, Math.floor(Math.max(0, f) * ids.length))]) + '…' : '';
+return { no: no, name: c[0], note: c[1], res: s.done[i] ? res : (live ? rd : ''), cls: (s.done[i] ? (wn ? 'warn' : 'ok') : (live ? 'run' : 'wait')) + (i % 2 ? ' b' : ''), dur: a.dur.toFixed(2) + 's', del: a.del.toFixed(2) + 's' };
+})(); o.src = (rv || s.done[i]) ? T.srcs + ': ' + self.src(ai) : ''; o.cls += s.pick === i ? ' sel' : ''; o.pick = function () { self.setState({ pick: self.state.pick === i ? null : i }); }; return o; }),
+hasPick: s.pick != null && S[s.pick] != null, noPick: !(s.pick != null && S[s.pick] != null),
+pk: (s.pick != null && S[s.pick] != null) ? { name: T.A[S[s.pick]][0], res: (rv || s.done[s.pick]) ? this.fmt(T.A[S[s.pick]][2], V) : T.A[S[s.pick]][1], items: this.srcItems(S[s.pick]) } : { name: '', res: '', items: [] },
+feedOn: !rv && !s.fin, tallyTxt: this.fmt(T.tally, this.tally()),
+feed: (function () {
+if (rv || s.fin) return [];
+var el = (performance.now() - self.t0) / 1000, out = [];
+S.forEach(function (ai, i) { var a = self.AG[i]; if (!a || s.done[i]) return; var f = (el - a.del) / a.dur; if (f <= 0) return; var ids = self.AS[ai] || []; if (!ids.length) return; var id = ids[Math.min(ids.length - 1, Math.floor(f * ids.length))], k = self.SRCS[id].k; out.push({ no: (i < 9 ? '0' : '') + (i + 1), name: self.sName(id), cls: 'k-' + k }); });
+return out.slice(-4);
+})(),
+doneN: rv ? allN : Math.min(doneN, allN), allN: allN, allDone: rv || s.fin,
+orcNote: this.fmt(T.orcNote, V),
+orcCls: rv || s.orc ? 'ok' + (rv ? ' fin' : '') : (olive ? 'run' : 'wait'), orcRes: rv || s.orc ? this.fmt(T.orcRes, V) : (olive ? T.orcRun[of_ < 0.5 ? 0 : 1] : ''),
+orcDur: rv ? '0s' : this.ORC.dur.toFixed(2) + 's', orcDel: rv ? '0s' : this.ORC.del.toFixed(2) + 's',
+verdict: V.v, scoreTxt: R.score + '%', revLab: this.fmt(T.revLab, V), sumOk: this.fmt(T.sumOk, { n: V.ok }), sumWn: this.fmt(T.sumWn, { n: V.wn }),
+k: { c1v: V.cost, c1t: s.route === 'tk' ? T.c1best : this.fmt(T.c1other, V), c2v: R.km + ' ' + T.km, r1v: T.g[R.gaps], r1t: T.gt[R.gaps] },
+cmp: this.RID.map(function (id, i) {
+var r = self.RT[id];
+return { name: T.rn[id].replace(' в порт ', '\nв порт ').replace(' to the port ', '\nto the port ').replace('至', '\n至').replace(' إلى ', '\nإلى '), cost: T.cost[i], verdict: (r.score >= 75 ? T.approve : T.rework) + ' · ' + r.score + '%', text: self.fmt(T.cmpT, { km: r.km, g: T.cg[r.gaps] }), cls: (id === s.route ? 'on' : '') + (r.score >= 75 ? '' : ' md'), pick: function () { self.tRes = performance.now(); self.setState({ route: id }); } };
+}),
+curName: T.rn[s.route],
+curFacts: (function () { var f = self.facts(s.route); return [{ l: T.fKz, v: f.kz }, { l: T.fCap, v: f.cap }, { l: T.fTt, v: f.tt }, { l: T.fLine, v: f.line }, { l: T.fIrr, v: f.irr }]; })(),
+alts: this.RID.filter(function (id) { return id !== s.route; }).map(function (id) {
+var r = self.RT[id], f = self.facts(id);
+return { name: T.rn[id], verdict: (r.score >= 75 ? T.approve : T.rework) + ' · ' + r.score + '%', line: self.fmt(T.altL, f), cls: r.score >= 75 ? '' : 'md', pick: function () { self.tRes = performance.now(); self.setState({ route: id }); } };
+}),
+tabWhy: s.tab === 'why', tabRisk: s.tab === 'risk', tabCmp: s.tab === 'cmp',
+whyCls: s.tab === 'why' ? 'on' : '', riskCls: s.tab === 'risk' ? 'on' : '', cmpCls: s.tab === 'cmp' ? 'on' : '',
+showWhy: function () { self.setState({ tab: 'why' }); },
+showRisk: function () { self.setState({ tab: 'risk' }); },
+showCmp: function () { self.setState({ tab: 'cmp' }); },
+speak: function () { self.say(); },
+dlText: s.dl === 'busy' ? T.dlBusy : (s.dl === 'fail' ? T.dlFail : T.dl), download: function () { self.download(); },
+toSwarm: function () { self.setState({ phase: 'swarm', review: true }); },
+toResult: function () { self.clear(); self.tRes = performance.now(); self.setState({ phase: 'result' }); },
+reset: function () { self.clear(); try { window.speechSynthesis.cancel(); } catch (e) {} self.setState({ phase: 'idle', q: '', custom: false, pop: null, fin: false, pick: null, done: {}, review: false }); }
+};
+}
+}
+</script>
+</body>
+</html>

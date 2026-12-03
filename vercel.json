@@ -1,0 +1,254 @@
+{
+ "cleanUrls": false,
+ "rewrites": [
+  {
+   "source": "/",
+   "destination": "/Hero.dc.html"
+  },
+  {
+   "source": "/ai",
+   "destination": "/Hero.dc.html"
+  },
+  {
+   "source": "/logist",
+   "destination": "/V2.dc.html"
+  }
+ ],
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex, nofollow"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/166ad9a3f9b162f27074bfbee59a505f",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/png"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/b3b10cdde72537d8101200a4d9d15d36",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/png"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/3a947eb8f72436e6a5b2600dbcbc3373",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/png"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/e6baec28df1cad2b4afdd5a377a0779c",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/png"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/869c84a0dd0ce828d8279d49e1e7d8ec",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/png"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/b23b877e39410a3560f7a10e24650b61",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/png"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/d1daa16ce5158f9eece33076aa56844c",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/png"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/1f9a3724b3a64ea472a4a87bec76e6bd",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/png"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/55fca904edc7c00c2468782200aa989f",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/png"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/e5b1ae913422b1e16a820fdd9bcfc4b4",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/png"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/ebf25fa338cd9a483eb8b4cabfdca930",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/png"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/b309ce9bb9dffee0ec5b3cf70405bfa4",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/png"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/0abd367f9927f072894e85bc6be6aad0",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/png"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/7f637f349124279b338348404a7d95b5",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/png"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/a35cb42e7427140a2a8b94fef8ae8af7",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/png"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/3a46f9b50ad18914aed8b1d40dcd1363",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "image/png"
+    },
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/635289ffc89ba3249f12db0f224e9ce7",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "application/json"
+    }
+   ]
+  },
+  {
+   "source": "/_blob/b2ba1fb35b13314444184457c475c496",
+   "headers": [
+    {
+     "key": "Content-Type",
+     "value": "application/json"
+    }
+   ]
+  }
+ ]
+}

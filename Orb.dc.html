@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Шар ИИ — общий компонент</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: absolute; left: 0; top: 0; width: {{w}}px; height: {{h}}px; pointer-events: none; z-index: 12">
+<canvas class="orbkit" ref="{{ cvRef }}" style="display: block; width: 100%; height: 100%" aria-hidden="true"></canvas>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"w":{"editor":"int","default":400},"h":{"editor":"int","default":400},"x":{"editor":"int","default":200},"y":{"editor":"int","default":200},"r":{"editor":"int","default":150},"dark":{"editor":"boolean","default":false},"intro":{"editor":"boolean","default":false},"points":{"editor":"range","default":7000,"min":2000,"max":14000,"step":500},"$preview":{"width":400,"height":400}}'>
+class Component extends DCLogic {
+constructor() {
+super(...arguments);
+var self = this;
+this.cvRef = function (el) { if (el) self.cv = el; };
+this.o = { x: 0, y: 0, d: 0, y1: 0 };
+}
+componentDidMount() {
+var self = this;
+var loop = function (now) { self.raf = requestAnimationFrame(loop); try { self.draw(now); } catch (e) {} };
+this.raf = requestAnimationFrame(loop);
+}
+componentWillUnmount() { cancelAnimationFrame(this.raf); }
+num(v, d) { var n = Number(v); return isFinite(n) && v !== undefined && v !== null && v !== '' ? n : d; }
+flag(v) { return v === true || v === 'true'; }
+hash(a) { var v = Math.sin(a * 12.9898 + 4.1414) * 43758.5453; return v - Math.floor(v); }
+init(n) {
+var x = new Float32Array(n), y = new Float32Array(n), z = new Float32Array(n), p = new Float32Array(n);
+var tx = new Float32Array(n), ty = new Float32Array(n);
+var ga = Math.PI * (3 - Math.sqrt(5));
+/* панели инженерного вида в координатах 1600×900: ИИ, итог, маршруты, настройки, карта, состав */
+var RC = [[24, 72, 1160, 124], [1200, 72, 376, 212], [1200, 296, 376, 580], [24, 208, 380, 668], [416, 208, 768, 460], [416, 680, 768, 196]];
+var per = RC.map(function (r) { return 2 * (r[2] + r[3]); }), sum = per.reduce(function (a, b) { return a + b; }, 0);
+for (var i = 0; i < n; i++) {
+var yy = 1 - (i / (n - 1)) * 2, rr = Math.sqrt(1 - yy * yy), th = ga * i;
+x[i] = Math.cos(th) * rr; y[i] = yy; z[i] = Math.sin(th) * rr;
+p[i] = (Math.sin(i * 12.9898) * 43758.5453) % 1; if (p[i] < 0) p[i] += 1;
+if (i % 3 === 0) {
+var pick = this.hash(i * 0.731) * sum, k = 0;
+while (k < RC.length - 1 && pick > per[k]) { pick -= per[k]; k++; }
+var r = RC[k], a = this.hash(i * 1.37), b = this.hash(i * 2.11);
+if (this.hash(i * 3.3) < 0.68) {
+var s = a * per[k];
+if (s < r[2]) { tx[i] = r[0] + s; ty[i] = r[1]; }
+else if (s < r[2] + r[3]) { tx[i] = r[0] + r[2]; ty[i] = r[1] + s - r[2]; }
+else if (s < 2 * r[2] + r[3]) { tx[i] = r[0] + s - r[2] - r[3]; ty[i] = r[1] + r[3]; }
+else { tx[i] = r[0]; ty[i] = r[1] + s - 2 * r[2] - r[3]; }
+} else { tx[i] = r[0] + a * r[2]; ty[i] = r[1] + b * r[3]; }
+}
+}
+this.P = { n: n, x: x, y: y, z: z, p: p, tx: tx, ty: ty };
+}
+proj(i, t, breath) {
+var P = this.P, o = this.o;
+var wv = 1 + breath + 0.03 * Math.sin(t * (1.4 + P.p[i] * 2.2) + P.p[i] * 6.283);
+var x1 = P.x[i] * this.cr + P.z[i] * this.sr, z1 = -P.x[i] * this.sr + P.z[i] * this.cr;
+var y1 = P.y[i] * this.ct - z1 * this.st, z2 = P.y[i] * this.st + z1 * this.ct;
+var k = wv * (0.86 + 0.14 * z2);
+o.x = x1 * k; o.y = y1 * k; o.d = (z2 + 1) / 2; o.y1 = y1;
+}
+dot(ctx, i, t, px, py, sz, am) {
+var o = this.o, P = this.P;
+var ci = Math.floor((((o.y1 + 1) / 2 + t * 0.12 + P.p[i] * 0.25) % 1) * 8) % 8;
+ctx.globalAlpha = am * ((this.dk ? 0.2 : 0.16) + 0.74 * o.d * o.d);
+ctx.fillStyle = (i * 7919) % 23 === 0 ? this.gold : this.pal[ci];
+if (sz < 1.5) { ctx.fillRect(px, py, sz, sz); } else { ctx.beginPath(); ctx.arc(px, py, sz * 0.62, 0, 6.283); ctx.fill(); }
+}
+sphere(ctx, t, cx, cy, R, am, skip3) {
+if (R < 2 || am <= 0.01) return;
+var P = this.P, o = this.o, breath = 0.014 * Math.sin(t * 1.2);
+var stride = R >= 120 ? 1 : Math.max(1, Math.ceil((120 / R) * (120 / R) / 2.2)), sf = Math.min(1, 0.5 + R / 370);
+for (var i = 0; i < P.n; i += stride) {
+if (skip3 && i % 3 === 0) continue;
+this.proj(i, t, breath);
+this.dot(ctx, i, t, cx + o.x * R, cy + o.y * R, (0.6 + 1.5 * o.d) * sf, am);
+}
+}
+draw(now) {
+var cv = this.cv || document.querySelector('canvas.orbkit');
+if (!cv) return;
+var pr = this.props, W = this.num(pr.w, 400), H = this.num(pr.h, 400);
+var dpr = Math.min(2, window.devicePixelRatio || 1);
+if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+var n = Math.round(this.num(pr.points, 7000));
+if (!this.P || this.P.n !== n) this.init(n);
+if (!this.tS) this.tS = now;
+var ctx = cv.getContext('2d'), P = this.P, o = this.o, dark = this.flag(pr.dark), t = now / 1000, el = (now - this.tS) / 1000;
+var tx = this.num(pr.x, W / 2), ty = this.num(pr.y, H / 2), tR = this.num(pr.r, Math.min(W, H) * 0.38);
+var intro = this.flag(pr.intro) && el < 3.8;
+this.dk = dark;
+this.pal = dark ? ['#2F7FE6', '#4C9BFF', '#55B4FF', '#3CCBF4', '#7FE0FF', '#3CCBF4', '#55B4FF', '#4C9BFF'] : ['#0057A6', '#0A6BBE', '#147FD0', '#1A93DC', '#00A3E0', '#1A93DC', '#147FD0', '#0A6BBE'];
+this.gold = dark ? '#FFC72C' : '#D98300';
+this.spin = (this.spin || 0) + 0.0035;
+this.cr = Math.cos(this.spin); this.sr = Math.sin(this.spin); this.ct = Math.cos(0.38); this.st = Math.sin(0.38);
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ctx.clearRect(0, 0, W, H);
+ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+if (!intro) {
+this.sphere(ctx, t, tx, ty, tR, 1, false);
+} else {
+/* большой шар в центре рассыпается на панели, затем в панели ИИ собирается новый */
+var bx = W / 2, by = H * 0.413, bR = Math.min(W, H) * 0.2055, kx = W / 1600, ky = H / 900;
+var T0 = 0.6, FLY = 1.5;
+var stay = 1 - Math.max(0, Math.min(1, (el - T0) / 0.8));
+this.sphere(ctx, t, bx, by, bR, stay, true);
+var breath = 0.014 * Math.sin(t * 1.2);
+for (var i = 0; i < P.n; i += 3) {
+this.proj(i, t, breath);
+var sx = bx + o.x * bR, sy = by + o.y * bR;
+var u = Math.max(0, Math.min(1, (el - T0 - 0.35 * P.p[i]) / FLY));
+var ue = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+var gx = P.tx[i] * kx, gy = P.ty[i] * ky;
+var dx = gx - sx, dy = gy - sy, bend = Math.sin(Math.PI * u) * 0.16 * (P.p[i] - 0.5) * 2;
+var px = sx + dx * ue - dy * bend, py = sy + dy * ue + dx * bend;
+var fade = 1 - Math.max(0, Math.min(1, (u - 0.45) / 0.55));
+if (fade <= 0.01) continue;
+this.dot(ctx, i, t, px, py, 0.9 + 1.2 * o.d, fade * (1 + 0.6 * u));
+}
+var s = Math.max(0, Math.min(1, (el - 1.6) / 1.8)), se = 1 - Math.pow(1 - s, 3);
+this.sphere(ctx, t, tx, ty, tR * se, se, false);
+}
+ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+}
+renderVals() {
+return { w: this.num(this.props.w, 400), h: this.num(this.props.h, 400), cvRef: this.cvRef };
+}
+}
+</script>
+</body>
+</html>
