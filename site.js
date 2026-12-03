@@ -1,26 +1,68 @@
-/* Оболочка сайта: подгонка экрана 1600×900 под окно, фон по теме, озвучка. */
+/* Оболочка сайта. Два режима:
+   — широкий экран: сцена 1600×900 принимает пропорции окна, блоки расходятся по ней;
+   — телефон и узкий планшет: обычная вёрстка в одну колонку с прокруткой (mobile.css), без масштабирования текста. */
 (function () {
   var W = 1600, H = 900;
   var css = document.createElement('style');
-  css.textContent = ':where(button){background:transparent;border:0;color:inherit;font:inherit}html,body{height:100%;margin:0;overflow:hidden;background:#050d1c;transition:background .4s}' +
-    'body{display:block}' +
-    '#dc-root{flex:none}' +
-    '#ktz-rot{position:fixed;left:0;right:0;bottom:14px;text-align:center;font:500 13px system-ui,sans-serif;color:#8fa8cc;pointer-events:none;display:none}';
+  css.textContent = ':where(button){background:transparent;border:0;color:inherit;font:inherit}' +
+    'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}' +
+    'html,body{margin:0;background:#050d1c;transition:background .4s;overflow-x:hidden;max-width:100%}' +
+    'html:not(.ktz-m),html:not(.ktz-m) body{height:100%;overflow:hidden}' +
+    'html:not(.ktz-m) #dc-root{position:absolute;left:0;top:0;transform-origin:0 0}';
   document.head.appendChild(css);
-  var hint = document.createElement('div'); hint.id = 'ktz-rot';
-  hint.textContent = 'Поверните устройство горизонтально · Rotate your device';
-  var raf = 0;
+  var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.href = './mobile.css'; document.head.appendChild(lk);
+  var raf = 0, wasM = null;
   function cls(e) { var c = e.className; return typeof c === 'string' ? c : (c && c.baseVal) || ''; }
-  /* Адаптивная раскладка: сцена принимает пропорции окна, блоки расходятся по ней равномерно,
-     шапка остаётся сверху, подвал — снизу. Размеры блоков и шрифтов задаёт общий масштаб. */
+  /* размер окна: на телефонах innerWidth растёт, если страница шире экрана, поэтому берём наименьшее */
+  function vpw() {
+    var w = Math.min(window.innerWidth || 1e9, document.documentElement.clientWidth || 1e9);
+    try {
+      if (window.screen && screen.width >= 320 && matchMedia('(pointer:coarse)').matches) {
+        var p = matchMedia('(orientation:portrait)').matches;
+        w = Math.min(w, p ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height));
+      }
+    } catch (e) {}
+    return w;
+  }
+  function vph() { var d = document.documentElement.clientHeight || 1e9; return Math.min(window.innerHeight || 1e9, d); }
+  function isMobile() { return vpw() < 900 || vph() < 500; }
+
+  /* телефон: вёрстка потоком; шар ставится под свой блок */
+  function fitMobile(r, root) {
+    var vw = vpw();
+    r.style.transform = ''; r.style.width = ''; r.style.height = ''; root.style.width = ''; root.style.height = '';
+    [].forEach.call(root.children, function (e) { if (e.style.translate) e.style.translate = ''; if (e.dataset.kw === '1') e.style.width = ''; });
+    var k = Math.min(1, (vw - 28) / 440);
+    root.style.setProperty('--ok', k.toFixed(3));
+    root.style.setProperty('--mk', (Math.min(vw, 720) / 800).toFixed(4));
+    var cv = root.querySelector(':scope > canvas');
+    if (!cv) return;
+    var q = function (sel) { return root.querySelector(':scope > ' + sel); };
+    var ctr = q('.ctr'), cnt = q('.cnt'), col = q('.col'), a, cx, cy, sc, rr = root.getBoundingClientRect(), b, clip = '';
+    if (ctr) { a = ctr; cx = 800; cy = 286; sc = k; b = a.getBoundingClientRect(); b = { x: b.left + b.width / 2, y: b.top + b.height / 2 }; }
+    else if (cnt) { a = cnt; cx = 290; cy = 444; sc = 0.55 * k; b = a.getBoundingClientRect(); b = { x: b.left + b.width / 2, y: b.top + 105 * k }; clip = 'circle(215px at 290px 444px)'; }
+    else if (col) { a = col; cx = 800; cy = 304; sc = 0.8 * k; b = a.getBoundingClientRect(); b = { x: b.left + b.width / 2, y: b.top + 190 * k }; }
+    else { cv.style.opacity = '0'; return; }
+    cv.style.opacity = '';
+    cv.style.transformOrigin = cx + 'px ' + cy + 'px';
+    cv.style.transform = 'translate(' + Math.round(b.x - rr.left - cx) + 'px,' + Math.round(b.y - rr.top - cy) + 'px) scale(' + sc.toFixed(3) + ')';
+    cv.style.clipPath = clip;
+  }
+
   function fit() {
     raf = 0;
     var r = document.getElementById('dc-root'); if (!r) return;
     var root = r.querySelector('.hv,.lv'); if (!root) return;
-    var vw = window.innerWidth, vh = window.innerHeight, a = vw / vh;
+    var light = /\blight\b/.test(cls(root));
+    document.documentElement.style.background = document.body.style.background = light ? '#e9eff7' : '#050d1c';
+    var m = isMobile();
+    document.documentElement.classList.toggle('ktz-m', m);
+    if (m !== wasM) { wasM = m; var cv0 = root.querySelector(':scope > canvas'); if (cv0 && !m) { cv0.style.transform = ''; cv0.style.clipPath = ''; cv0.style.opacity = ''; } }
+    if (m) { fitMobile(r, root); return; }
+    var vw = vpw(), vh = vph(), a = vw / vh;
     var SW = a >= W / H ? Math.round(H * a) : W, SH = a >= W / H ? H : Math.round(W / a);
     var s = vw / SW, ex = SW - W, ey = SH - H;
-    r.style.zoom = s;
+    r.style.transform = 'scale(' + s + ')';
     var kids = [].slice.call(root.children).filter(function (e) {
       var cs = getComputedStyle(e); return cs.position === 'absolute' && cs.display !== 'none';
     });
@@ -62,10 +104,6 @@
       dy -= e.offsetTop - b.t;
       e.style.translate = Math.round(dx) + 'px ' + Math.round(dy) + 'px';
     });
-    if (!hint.parentNode && document.body) document.body.appendChild(hint);
-    hint.style.display = vh > vw * 1.15 && vw < 700 ? 'block' : 'none';
-    var light = /\blight\b/.test(cls(root));
-    document.documentElement.style.background = document.body.style.background = light ? '#e9eff7' : '#050d1c';
   }
   function plan() { if (!raf) raf = requestAnimationFrame(fit); }
   window.addEventListener('resize', plan);

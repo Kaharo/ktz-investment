@@ -967,7 +967,7 @@ togCargo: function () { self.setState({ pop: self.state.pop === 'cargo' ? null :
 closePop: function () { self.setState({ pop: null }); },
 selCmp: s.sel === 'cmp', selOne: s.sel !== 'cmp', cur: cur, cgCount: V.count + ' ' + T.of + ' 16',
 cmpRowCls: s.sel === 'cmp' ? 'on' : '', pickCmp: function () { self.setState({ sel: 'cmp', custom: false, pop: null }); },
-routesList: this.RID.map(function (id, i) { var o = stops(id); o.cost = T.cost[i]; o.cls = s.sel === id ? 'on' : ''; o.pick = function () { self.setState({ route: id, sel: id, custom: false, pop: null }); }; return o; }),
+routesList: this.RID.map(function (id, i) { var o = stops(id); o.cost = self.fbn(self.rt()[id].capA); o.cls = s.sel === id ? 'on' : ''; o.pick = function () { self.setState({ route: id, sel: id, custom: false, pop: null }); }; return o; }),
 send: function () { self.ask(self.state.q); },
 mic: function () { self.listen(); },
 examples: ex,
